@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying paper when using these proofs."
+type: software
+title: "Six-vertex degree-monotone path saturation in two residue classes"
+authors:
+  - family-names: Zuo
+    given-names: Bowen
+    affiliation: East China University of Science and Technology
+  - family-names: Luo
+    given-names: Xiaojuan
+    affiliation: East China University of Science and Technology
+    email: luoxj@ecust.edu.cn
+version: "1.0.0"
+license: Apache-2.0
+repository-code: "https://github.com/AlexZander-666/six-vertex-degree-monotone-saturation"

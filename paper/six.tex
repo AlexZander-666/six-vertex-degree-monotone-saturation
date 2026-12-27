@@ -1,0 +1,241 @@
+\documentclass[11pt]{article}
+\usepackage{ae}
+\usepackage[margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[colorlinks=true,allcolors=blue,pdfauthor={Bowen Zuo and Xiaojuan Luo},pdftitle={Six-vertex degree-monotone path saturation in two residue classes}]{hyperref}
+\newtheorem{lemma}{Lemma}
+\newtheorem*{theorem}{Theorem}
+\newcommand{\sq}{\sqcup}
+\raggedbottom
+\title{Six-vertex degree-monotone path saturation in two residue classes}
+\author{Bowen Zuo \qquad Xiaojuan Luo\\[4pt]
+\small East China University of Science and Technology\\
+\small\texttt{blackwhitez246@gmail.com}\quad\texttt{luoxj@ecust.edu.cn}\\
+\small Correspondence to Xiaojuan Luo}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In a finite simple graph, call a path increasing if the ambient degrees along it are weakly increasing. Among graphs without an increasing path on six vertices that gain one after each missing edge is inserted, we determine the minimum size at orders $12m+4$ and $12m+8$. The main obstruction is a graph of order $12m+8$ and size $15m+11$. We exclude it by classifying cubic vertices that touch adjacent degree-two vertices, counting the remaining incidences and testing specific missing edges. The argument applies from orders 16 and 8 respectively. Both minima are formalized in Lean.
+\end{abstract}
+
+\section{The problem}
+A path has distinct vertices and may have chords. Graphs may be disconnected.
+Write $h(n,6)$ for the minimum number of edges in an $n$-vertex graph satisfying the two conditions in the abstract. We call such a graph saturated. Both new endpoint degrees are used, even if the witness uses only old edges.
+\begin{theorem}
+For integers $m$ in the indicated ranges,
+\[
+ h(12m+4,6)=15m+6\quad(m\ge1),\qquad
+ h(12m+8,6)=15m+12\quad(m\ge0).
+\]
+\end{theorem}
+
+Ran{\dj}elovi\'c asks for general orders after Problem 15 in \cite{R}. In Davoodi's notation this is $\sigma_5(n)$, with $\sigma_5(12m)=15m$ for $m\ge1$ \cite[Theorem 1.1]{D}.
+He \cite[pp.~1--4]{H} gives a bounded expression at every order and a translation by twelve above $N=10^6$. For $j=\max(0,\lfloor(n-N)/12\rfloor)$ it gives $15j+h(n-12j,6)$, evaluating the latter term by a sum of products over edge sets. At $m\ge83333$ the two residual orders are $N$ and $N+4$. Our formulas evaluate their minima as $1\,250\,001$ and $1\,250\,007$, and also evaluate every smaller admissible order, where $j=0$.
+
+The lower bound $\lceil5n/4\rceil$ and the class $12m+9$ appear in \cite{I}. Excluding equality for the two orders here, as suggested by the structural arguments in \cite{T}, would already yield the first lower bound by integrality. The construction for this class simply appends $K_4$ to copies of the known block. Our focus is the remaining positive defect $4e-5n=4$ in the second class. We give a self-contained proof, including the zero-defect case. We use neither the validity of a discussion comment nor the translation formula as a hypothesis.
+
+\section{Upper bounds}
+Let $F$ be Davoodi's $F_5$ \cite[Section 5.2]{D}, also the graph $H$ of \cite[Proposition 13]{R}. Join corresponding corners of two disjoint triangles by three internally disjoint paths of length three, using six new vertices. There are 12 vertices and 15 edges. An increasing path contains at most two degree-two vertices followed by at most one triangle.
+
+For an insertion between corners, enter the first triangle from the pair of degree-two vertices at an unchanged corner, traverse the triangle ending at the raised corner, and append the other raised corner. For nonadjacent degree-two vertices $x,y$, start with the mate of $x$, take $x,y$, and traverse the triangle at $y$ starting at its neighbor. For an insertion from a degree-two vertex $x$ at corner $a$ to another corner $b$, choose $c$ on the triangle of $a$ distinct from $a,b$. Start with the pair at $c$ and continue with $c,a,x,b$.
+
+Let $B$ have vertices $0,\ldots,7$ and edges
+\[
+01,\ 02,\ 03,\ 04,\ 12,\ 15,\ 16,\ 23,\ 37,\ 45,\ 46,\ 57.
+\]
+Its degree sequence in order is $4,4,3,3,3,3,2,2$. Its degree layers allow at most $1+2+2$ successive vertices. The following paths certify every insertion, with digits denoting single vertices.
+\begin{center}
+\begin{tabular}{ccc@{\qquad}ccc}\toprule
+Edge&Path&Degrees&Edge&Path&Degrees\\\midrule
+05&732150&233445&26&546102&333444\\
+06&754610&233345&27&375102&333444\\
+07&237510&333345&34&751034&234444\\
+13&754031&233445&35&640153&234444\\
+14&732041&233445&36&546103&333444\\
+17&237540&333334&47&237401&333444\\
+24&730124&234444&56&732015&233444\\
+25&640125&234444&67&237510&333344\\\bottomrule
+\end{tabular}
+\end{center}
+
+Take $K_4\sq mF$ and $B\sq mF$. Raising the label of any one vertex of $F$ by one gives a five-vertex increasing path ending there. For a corner, enter through the pair at a different corner and traverse its triangle. For a degree-two vertex, enter in the same way, finish at its own corner, append the vertex and retain the last five vertices. Thus a cross edge works whenever its $F$ endpoint has the smaller or equal original degree. Between copies choose the smaller endpoint. The remaining case raises a corner and vertex 6 or 7 of $B$. The old paths $754610$ or $237510$, respectively, now work in $B$. The two unions have the asserted sizes.
+
+\section{Insertion tests}
+Fix a saturated graph $G$ of order $n\ge8$. Degrees $d$ refer to $G$ unless changed explicitly. A low vertex has degree at most two, a high one at least three. A peak has no neighbor of larger degree. At a strict peak every neighbor has smaller degree. We recall and derive the restrictions of \cite[Lemmas 2.1 and 2.2]{D} in the form we need.
+
+\begin{lemma}\label{peaks}
+For nonadjacent peaks $x,y$, some increasing five-vertex path ends at one of them, avoids the other, and ends at a vertex of degree no larger than the other's. In a tie the endpoint need not be prescribable.
+\end{lemma}
+\begin{proof}
+After insertion neither endpoint can lead to an old neighbor. Steps into either along old edges were already possible. Thus the inserted edge must be last. Delete the final vertex.
+\end{proof}
+
+\begin{lemma}\label{low}
+Peaks are high. The third vertex of every increasing path with at least three vertices is high.
+\end{lemma}
+\begin{proof}
+An increasing five-vertex path $abcde$ of low vertices would have $b,c,d$ of degree two. The nonadjacent peaks $b,d$ give a path by Lemma~\ref{peaks} avoiding one and ending at the other. It cannot contain $c$, whose only neighbors are $b,d$. Appending $c$ gives a contradiction. Consequently a low peak is adjacent to every other peak.
+
+If the maximum degree were at most two, all peaks would lie in the closed neighborhood of one maximum vertex. Every nonpeak would have a higher neighbor of degree two, necessarily a peak. The graph would have at most $1+2+4=7$ vertices. Hence a high peak exists, ruling out any low peak, including any isolate. A path starting with three low vertices would make its middle vertex a low peak.
+\end{proof}
+
+\begin{lemma}\label{thin}
+Suppose $x$ is low \emph{and has at most one neighbor of degree greater than $d(x)$}. For any peak $z$ nonadjacent to $x$, there is an increasing path $a,b,c,t$ avoiding $x,z$ with
+\[
+tx\in E(G),\qquad 3\le d(c)\le d(t)\le d(x)+1 .
+\]
+\end{lemma}
+\begin{proof}
+Insert $xz$. The peak can only be last and no old step into it is gained. A new step must enter $x$ on an old edge or be $xz$ in that order. In the former case the predecessor is the only higher neighbor, so $x$ cannot proceed to another old neighbor. Thus $x$ is last or penultimate. Take the four vertices immediately before it. Their steps were available before insertion. Apply Lemma~\ref{low}.
+\end{proof}
+
+A leaf must therefore touch every peak. If present, it forces a unique peak of degree at least four. Indeed, if all high vertices were cubic they would all be peaks, and every low vertex needs a higher neighbor. With a leaf and just one cubic vertex every other vertex would then touch it. Thus edges among low vertices form isolated pairs of degree-two vertices. Call an unpaired degree-two vertex a single. A paired endpoint $x$ has one high neighbor $v$, its owner.
+
+If a peak $z\ne v$ exists, Lemma~\ref{thin} gives a four-vertex increasing path ending at $v$, avoiding $x,z$, with its last two vertices cubic. In particular $v$ is cubic. This extends the different-component test in \cite[p.~2]{H} to a peak in the same high component.
+
+At a strict peak of degree at least four, any two neighbors that are leaves or paired endpoints must be adjacent. Otherwise insert between them. They rise to at most three. A path meeting them can have at most one mate before them and only the peak after them, since a mate's other neighbor is high. This cannot yield six vertices. Hence at most one leaf exists. A paired endpoint owned by a vertex of degree at least four makes that vertex the unique peak, necessarily strict. There are at most two such endpoints and none in the presence of a leaf.
+
+\section{Cubic vertices}
+Let $D$ be the subgraph induced by cubic vertices and $U$ the set of vertices of degree at least four.
+\begin{lemma}\label{five}
+There is no five-vertex path in $D$.
+\end{lemma}
+\begin{proof}
+Neither endpoint could have a neighbor off the path, since it could be prepended or appended after orienting the path suitably. Nonadjacent endpoints would both meet all three interior vertices, giving the middle one degree at least four. Adjacent endpoints give a cycle. Rotating the path shows all five vertices have all neighbors on the cycle's vertex set, contradicting the odd degree sum.
+\end{proof}
+
+\begin{lemma}\label{common}
+Let cubic peaks $x,y$ have a common cubic neighbor $w$. If $x$ has another cubic neighbor $u\ne w,y$, then $xy$ is an edge.
+\end{lemma}
+\begin{proof}
+Assume $xy$ missing. The path in Lemma~\ref{peaks} contains $w$, or it extends to $w$. It cannot start at $w$ by Lemma~\ref{five}. In position two or three, $w$ would have two path neighbors besides $x,y$. Thus it is fourth, even without the assumption on $u$. Switching the endpoint if needed gives an increasing path $a,b,c,w,x$ avoiding $y$, with $a$ low and $c$ cubic. We must have $u=b$ or $c$, or we can append $u$. If $u=c$, use $a,b,c,x,w,y$. If $u=b$, then $c,b,x,w,y$ contradicts Lemma~\ref{five}.
+\end{proof}
+
+\begin{lemma}\label{four}
+Neither end of a four-vertex path $a,b,c,d$ in $D$ touches a low vertex.
+\end{lemma}
+\begin{proof}
+Let $x$ be low adjacent to $a$. The path $x,a,b,c,d$ forces every high neighbor of $d$ to lie among $a,b,c$. Hence $d$ is a peak. If $ad$ is present, $a$ is also a peak by its neighbor list. Otherwise $d$ has a low neighbor, and reversal gives the same restriction on $a$.
+
+If $ad$ is present, $x,a,d,c,b$ makes $b$ a peak. Apply Lemma~\ref{common} to $b,d$ with common neighbor $c$ and extra neighbor $a$ to obtain $bd$. Now $x,a,b,d,c$ makes $c$ a peak. Applying the lemma to $c,a$ with common neighbor $b$ and extra neighbor $d$ gives $ca$, overfilling $a$.
+
+Thus $ad$ is absent. Vertex $b$ has no outside neighbor of degree at most three. Such a neighbor would make $b$ a peak and the same application to $b,d$ would force a fourth neighbor of $b$. Likewise for $c$. But a path from Lemma~\ref{peaks} ending at $a$ and avoiding $d$ must have $b,c$ in some order at positions four and three, by Lemma~\ref{low}. There is no second vertex. The opposite orientation is symmetric.
+\end{proof}
+
+Following the triangle analysis of \cite{H}, call a triangle ordinary if its vertices are cubic and each touches a paired endpoint. Its vertices are ordinary too.
+\begin{lemma}\label{end}
+The last vertex of an increasing five-vertex path is ordinary if it is cubic.
+\end{lemma}
+\begin{proof}
+Here and below endpoint means the last vertex. It is a peak since a higher neighbor would extend the path. By Lemmas~\ref{low}, \ref{five} and \ref{four} the degrees must be $2,2,3,3,3$. Write the path $y,x,a,b,c$. Use the paired endpoint $x$ with peak $c$ in Lemma~\ref{thin}. This gives $i,j,k,a$ avoiding $x,c$, with $k$ cubic. Vertex $b$ occurs among $i,j,k$ or we can append $b,c$. This gives $b$ a third neighbor of degree at most three besides $a,c$. Thus $b$ is a peak.
+
+Use peak $b$ instead. We get a cubic neighbor of $a$ other than $b$, making $a$ a peak. If this neighbor is not $c$, Lemma~\ref{common} forces $ac$ anyway. The orders $y,x,a,b,c$ and $y,x,a,c,b$ now force the outside neighbors at $b,c$ to be low. In the first test $k=b$, so $j$ is low and $i,j$ form a pair. Interchanging $b,c$ gives the last required pair.
+\end{proof}
+
+If $U$ is nonempty, every cubic peak is ordinary by testing against a maximum vertex in Lemma~\ref{peaks}. When $U$ is empty, every cubic vertex is a peak and there are at least two, as each low vertex needs a higher neighbor and there is no leaf. For a cubic $a$ adjacent to a paired endpoint $x$, test $x$ against another cubic and then against the resulting cubic neighbor $b$ of $a$. We get a second cubic neighbor $c$. If $bc$ were absent the fourth-position argument of Lemma~\ref{common} would place $a$ fourth, leaving no high predecessor distinct from $b,c$. Thus $abc$ is a triangle and the two tests as above force both outside neighbors at $b,c$ to be paired. Ordinary triangles are disjoint since their corners have exactly two high neighbors.
+
+\section{Counting incidences}
+Let $J$ consist of nonordinary cubic vertices touching a paired endpoint and $Y$ of the other nonordinary cubic vertices. If $U$ is nonempty, all nonordinary cubic vertices touch $U$. Otherwise $J$ is empty.
+
+\begin{lemma}\label{joined}
+The vertices in $J$ induce a perfect matching. Each touches one paired endpoint and one strict peak in $U$. If a leaf exists then $J$ is empty.
+\end{lemma}
+\begin{proof}
+Take $v\in J$ touching a paired endpoint $x$ with mate $x^*$. Apply Lemma~\ref{thin} with a maximum vertex to obtain $a,b,u,v$ avoiding $x$ and that peak, with $u$ cubic. Vertex $u$ cannot be ordinary since it touches $v$. The neighbors of $v$ are now $x,u$ and a vertex of $U$. If $b$ is cubic, it too is nonordinary and has a neighbor $w\in U$, giving $x^*,x,v,u,b,w$. Hence $a,b$ form a pair and $u\in J$. The path $x^*,x,v,u,t$ to the neighbor $t\in U$ of $u$ cannot extend, so $t$ is a strict peak. Reverse the roles to obtain the other strict peak.
+
+If a leaf exists, both strict peaks must equal its neighbor $t$. Insert between the leaf and $x$. The leaf now has degree two and cannot be entered. A path using the new edge starts with the leaf and $x$, followed by at most $v,u,t$. On old edges only $v$ to $x$ is gained, and it must finish the path. Before $v$ there can only be $u$ preceded by at most a pair. Both possibilities are too short.
+\end{proof}
+
+Write $e=|E(G)|$, $\delta=4e-5n$. Let $\ell,a,p$ count leaves, singles and paired endpoints, respectively. Let $q$ count ordinary triangles, $j$ edges within $J$, $y=|Y|$, $k=|U|$ and $X=\sum_{v\in U}(d(v)-4)$. Let $f,g$ count edges inside $U,Y$ respectively, $z$ paired endpoints with owner in $U$, and $s_U,s_Y$ edges from singles to $U,Y$.
+
+We have $\ell\le1$, $z\le2$, $\ell z=\ell j=0$. If $\ell+z>0$, the unique peak lies in $U$, so $q=0$. If also $k>1$, a nonpeak in $U$ has a higher neighbor. Thus $f,X\ge1$. Counting vertices, degrees and incidences gives
+\begin{align}
+p&=3q+2j+z\equiv0\pmod 2,\qquad n=\ell+a+p+3q+2j+y+k,\notag\\
+2e+\ell&=2n+3q+2j+y+2k+X,\qquad 2a=s_U+s_Y. \label{sum}
+\end{align}
+For $k>0$ write $y+\lambda$ for the number of edges from $Y$ to $U$. Then $\lambda\ge0$, with equality if $k=1$ or $y=0$. Counting at $U$ and $Y$ gives
+\begin{equation}\label{inc}
+4k+X=\ell+s_U+z+2j+y+\lambda+2f,\qquad 3y=y+\lambda+2g+s_Y .
+\end{equation}
+Eliminating $a,p$ yields
+\begin{equation}\label{master}
+2\delta=2k+3X+2f+2j+y+2\lambda+2g-z-5\ell .
+\end{equation}
+For comparison with the component counts in \cite[Section 1]{I} and \cite[Section 1.2]{H}, the high subgraph has $3q+2j+y+k$ vertices and $3q+3j+g+y+\lambda+f$ edges. Its excess of edges over vertices is $j+g+\lambda+f-k$, including a contribution of $-1$ from every tree component. Twice this excess plus $k+X-2\ell+a$ also gives $\delta$.
+
+\section{Reduction of the orders}
+Assume a saturated graph beats the corresponding construction strictly.
+If $j=z=0$, the ordinary vertices together with \emph{all} paired endpoints form a union of components. Each owner is ordinary and each ordinary vertex has its other two neighbors on its triangle. This union has $6q$ vertices and $15q/2$ edges, with $q$ even. For a missing edge in the remainder the witness must lie in the remainder. We use this separation only when $j=z=0$.
+
+If $k=0$, we have $\ell=j=z=0$. The $y$ cubic vertices in the remainder are peaks and cannot end increasing five-vertex paths by Lemma~\ref{end}. Hence they form a clique by Lemma~\ref{peaks}. We get $y\le4$ and $2a=y(4-y)$, so $y=0,2,4$. Zero gives order divisible by twelve. Four gives exactly $K_4$ in the remainder and equality in the first construction. Two gives two singles whose joining edge would require a witness within four vertices.
+
+Suppose $k>0$. Since $\ell z=0$, \eqref{master} gives $2\delta\ge-3$. The orders are multiples of four, so $\delta\ge0$ is a multiple of four. Only zero is possible in the first class and only zero or four in the second. Write
+\[
+ c=2j+y,\quad S=c+2k+X-\ell,\quad A=X+f+\lambda+g .
+\]
+Equations \eqref{sum} and \eqref{master} give
+\begin{equation}\label{red}
+(n+\delta)/2=3q+S,\qquad S=2\delta+z+4\ell-2A .
+\end{equation}
+
+If $\ell+z>0$, then $q=0$ and $S\le2\delta+4$. For $\delta=0$ we get $n\le8$. For $\delta=4$ we are in the second class and $n\le20$. At $n=20$ we would have $S=12$, $\ell=1,z=A=0$. The unique peak condition forces $k=1$, so $X=0,c=11$. All eleven cubic vertices would touch one vertex of degree four. Thus only $n=8$ remains in this case.
+
+If $\ell=z=0$, then $S\ge2$, ruling out $\delta=0$. For $\delta=4$ in the second class, $S=8-2A$ is positive and even, at most eight and divisible by three by \eqref{red}. Consequently
+\begin{equation}\label{six}
+ S=6,\qquad A=1,\qquad n=6q+8 .
+\end{equation}
+
+\section{Excluding the remaining graphs}
+\subsection{No exceptional owners} Assume $j=z=0$.
+Remove the separated union. We have eight vertices left with $e'\le11$ edges and independent low vertices. For the number $b=k+y$ of high vertices, summing degrees gives
+\[
+ b+k+X=2e'-16+\ell\le6+\ell .
+\]
+Thus $b\le6$. Equality requires $\ell=1,k=1,X=0$, forcing five cubic vertices to touch a vertex of degree four.
+
+For $b\le4$ the high vertices form a clique, since inserting a missing high edge would still require five high vertices after the first vertex. But then
+$e'=\binom b2+2(8-b)-\ell\ge12$ for $1\le b\le4$.
+
+For $b=5$, we have $k+X\le1+\ell$. If $k\ge2$ a leaf is required, forcing $X\ge1$, a contradiction. Thus $k=1,y=4$. The four cubic vertices all touch the unique vertex of $U$. We have $e'=4+g+6-\ell$, so $g\le2$. Of the three perfect matchings on these four cubic vertices, one has both its edges missing, since each existing edge blocks one matching. Insert one edge of that matching. An increasing path on six vertices must use all five high vertices in its last five positions. The two unchanged cubic vertices must occur first among these and are nonadjacent.
+
+\subsection{Matched cubic owners} Suppose $j>0$ and $z=0$.
+Here $\ell=0$ by Lemma~\ref{joined}. Equation \eqref{six} gives
+\[
+ 2j+y+2k+X=6,\qquad X+f+\lambda+g=1.
+\]
+Thus $k\le2$. If $k=2$, then $j=1,y=X=0$, so $g=\lambda=0$ and $f=1$. The two adjacent vertices of degree four are not strict peaks, contradicting Lemma~\ref{joined}.
+
+For $k=1$ let $U=\{t\}$. Then $f=\lambda=0$. If $X=0$, then $g=1$ forces $y\ge2$, giving $j=1,y=2$. If $X=1$, then $g=0$ and parity gives $j=1,y=1$. Equations \eqref{sum} and \eqref{inc} now give
+\begin{center}
+\begin{tabular}{ccccc l}
+\toprule
+$X$&$y$&$s_U$&$s_Y$&$a$&Insertion\\\midrule
+0&2&0&2&1&the single to $t$\\
+1&1&2&2&2&between the singles\\\bottomrule
+\end{tabular}
+\end{center}
+The three vertices consisting of $Y$ and the singles have no outside neighbor except $t$. After either insertion these three vertices have degree at most three. The strict peak $t$ can only be last. Its possible rise adds no direction on old edges, so a new path must meet the three vertices. It is then confined to them and $t$, which is impossible.
+
+\subsection{Owners of degree at least four} Suppose $z>0$.
+Now $\ell=q=0,n=8$, and parity gives $z=2$. From \eqref{red},
+$S=(8+\delta)/2=2\delta+2-2A$. Hence $\delta=4,S=6,A=2$. Both endpoints with owner in $U$ touch the unique peak $t$. Fix one, $x$.
+
+If $k=1$, then $2j+y=4-X$ and $X\le2$. By \eqref{inc}, $4+X\ge2+2j+y$, so $X\ge1$. Thus $d(t)\ge5$ and a cubic vertex $v$ exists. Insert $xv$. Vertex $x$ rises to three and $v$ to four. The mate of $x$, formerly tied, is now strictly smaller, and $t$ stays strictly larger. The only possible higher old neighbor of $v$ was $t$, still larger. Thus no step is gained along old edges. The new step $x,v$ can have at most the mate before it and $t$ after it.
+
+If $k\ge2$, then $X,f\ge1$, so $X=f=1$. From $2j+y+2k+1=6$ we get $k=2,j=0,y=1$. There is exactly one pair since $p=2$. Insert between $x$ and the sole cubic vertex. The low vertices are now independent and just four vertices have degree at least three, again too few. This proves both lower bounds. \hfill$\square$
+
+\section{Formal statements}
+The Lean development uses finite simple graphs on arbitrary finite types. The declaration \texttt{Original54.solution} states the least element of the set of attainable edge counts for each order, using lists of length six without repetition. The path must satisfy the adjacency and degree comparisons on the same list. The proof \texttt{Original54.equivalent} identifies this statement with the six-variable formulation proved by \texttt{Sat54.main}. The edge update is graph union with one edge. No connectedness, induced-path requirement or external enumeration is assumed. The eight-vertex graph appears as \texttt{Sat54.J} in the construction code, independently of the set $J$ used for counting. The proof of each finite block uses kernel reduction.
+
+\paragraph{Contributions.}
+Bowen Zuo provided the ideas, decisions and methods and coordinated the research. Xiaojuan Luo supervised the research direction. AI assisted with coding and related work.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{D} A. Davoodi, \emph{Degree-monotone path saturation with bounded average degree}, \href{https://arxiv.org/abs/2612.23384v1}{arXiv:2612.23384v1}, 2026.
+\bibitem{H} Z. He, \emph{A twelve-vertex recurrence for degree-monotone path saturation at order six}, \href{https://worldresearchstate.com/research/papers/WRS-P012020/v/1/}{WRS-P012020-v1}, 22 December 2026.
+\bibitem{I} Infinilux, \emph{Improved lower bound for six-vertex degree-monotone saturation and a new exact residue}, \href{https://github.com/Infinilux/xiaoti-kuangzuo/blob/7b480a51574cf3c9f59c0df7787ce2932a3e78fe/adjacent-math/degree-monotone-saturation/paper/SixSaturationLowerBound.md}{repository snapshot 7b480a5}, 27 December 2026.
+\bibitem{R} \v Z. Ran{\dj}elovi\'c, \emph{On the saturation number for degree-monotone paths}, \href{https://arxiv.org/abs/2612.26514v1}{arXiv:2612.26514v1}, 2026.
+\bibitem{T} The Omega Institute, \href{https://github.com/the-omega-institute/trureturing-research/issues/176}{trureturing-research, discussion 176}, including comments of 16--17 December 2026.
+\end{thebibliography}
+\end{document}

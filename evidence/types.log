@@ -1,0 +1,1261 @@
+Sat54.deg {V : Type} [Fintype V] (G : SimpleGraph V) (x : V) : ℕ
+'Sat54.deg' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.size {V : Type} [Fintype V] (G : SimpleGraph V) : ℕ
+'Sat54.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.nb {V : Type} [Fintype V] (G : SimpleGraph V) (x : V) : Finset V
+'Sat54.nb' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Step {V : Type} [Fintype V] (G : SimpleGraph V) (u v : V) : Prop
+'Sat54.Step' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Dist {V : Type} (a b c d e f : V) : Prop
+'Sat54.Dist' does not depend on any axioms
+Sat54.Route {V : Type} (R : V → V → Prop) (a b c d e f : V) : Prop
+'Sat54.Route' does not depend on any axioms
+Sat54.HasSix {V : Type} (R : V → V → Prop) : Prop
+'Sat54.HasSix' does not depend on any axioms
+Sat54.Missing {V : Type} (G : SimpleGraph V) (x y : V) : Prop
+'Sat54.Missing' does not depend on any axioms
+Sat54.put {V : Type} (G : SimpleGraph V) (x y : V) : SimpleGraph V
+'Sat54.put' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Saturated {V : Type} [Fintype V] (G : SimpleGraph V) : Prop
+'Sat54.Saturated' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Lower (n m : ℕ) : Prop
+'Sat54.Lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Upper (n m : ℕ) : Prop
+'Sat54.Upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Exact (n m : ℕ) : Prop
+'Sat54.Exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Target : Prop
+'Sat54.Target' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.hand {V : Type} [Fintype V] (G : SimpleGraph V) : ∑ x, Sat54.deg G x = 2 * Sat54.size G
+'Sat54.hand' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.deg_eq {V : Type} [Fintype V] (G : SimpleGraph V) (v : V) : Sat54.deg G v = (Sat54.nb G v).card
+'Sat54.deg_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.mem_nb {V : Type} [Fintype V] {G : SimpleGraph V} {u v : V} : u ∈ Sat54.nb G v ↔ G.Adj v u
+'Sat54.mem_nb' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Missing.symm {V : Type} {G : SimpleGraph V} {x y : V} (h : Sat54.Missing G x y) : Sat54.Missing G y x
+'Sat54.Missing.symm' does not depend on any axioms
+Sat54.put_comm {V : Type} (G : SimpleGraph V) (x y : V) : Sat54.put G x y = Sat54.put G y x
+'Sat54.put_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.put_adj {V : Type} {G : SimpleGraph V} {x y : V} (h : Sat54.Missing G x y) (u v : V) :
+  (Sat54.put G x y).Adj u v ↔ G.Adj u v ∨ u = x ∧ v = y ∨ u = y ∧ v = x
+'Sat54.put_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.nb_put_left {V : Type} [Fintype V] {G : SimpleGraph V} {x y : V} (h : Sat54.Missing G x y) :
+  Sat54.nb (Sat54.put G x y) x = insert y (Sat54.nb G x)
+'Sat54.nb_put_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.deg_put_left {V : Type} [Fintype V] {G : SimpleGraph V} {x y : V} (h : Sat54.Missing G x y) :
+  Sat54.deg (Sat54.put G x y) x = Sat54.deg G x + 1
+'Sat54.deg_put_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.deg_put_right {V : Type} [Fintype V] {G : SimpleGraph V} {x y : V} (h : Sat54.Missing G x y) :
+  Sat54.deg (Sat54.put G x y) y = Sat54.deg G y + 1
+'Sat54.deg_put_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.nb_put_other {V : Type} [Fintype V] {G : SimpleGraph V} {x y u : V} (h : Sat54.Missing G x y) (ux : u ≠ x)
+  (uy : u ≠ y) : Sat54.nb (Sat54.put G x y) u = Sat54.nb G u
+'Sat54.nb_put_other' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.deg_put_other {V : Type} [Fintype V] {G : SimpleGraph V} {x y u : V} (h : Sat54.Missing G x y) (ux : u ≠ x)
+  (uy : u ≠ y) : Sat54.deg (Sat54.put G x y) u = Sat54.deg G u
+'Sat54.deg_put_other' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.raised {V : Type} [Fintype V] (G : SimpleGraph V) (x y v : V) : ℕ
+'Sat54.raised' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Lift {V : Type} [Fintype V] (G : SimpleGraph V) (x y u v : V) : Prop
+'Sat54.Lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.deg_put {V : Type} [Fintype V] {G : SimpleGraph V} {x y : V} (h : Sat54.Missing G x y) (u : V) :
+  Sat54.deg (Sat54.put G x y) u = Sat54.raised G x y u
+'Sat54.deg_put' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.step_put {V : Type} [Fintype V] {G : SimpleGraph V} {x y : V} (h : Sat54.Missing G x y) :
+  Sat54.Step (Sat54.put G x y) = Sat54.Lift G x y
+'Sat54.step_put' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Saturated.gain {V : Type} [Fintype V] {G : SimpleGraph V} {x y : V} (s : Sat54.Saturated G)
+  (h : Sat54.Missing G x y) : Sat54.HasSix (Sat54.Lift G x y)
+'Sat54.Saturated.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.sat_of_lift {V : Type} [Fintype V] {G : SimpleGraph V} (free : ¬Sat54.HasSix (Sat54.Step G))
+  (gain : ∀ (x y : V), Sat54.Missing G x y → Sat54.HasSix (Sat54.Lift G x y)) : Sat54.Saturated G
+'Sat54.sat_of_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Boost {V : Type} [Fintype V] (G : SimpleGraph V) (x u v : V) : Prop
+'Sat54.Boost' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Five {V : Type} (R : V → V → Prop) (a b c d e : V) : Prop
+'Sat54.Five' does not depend on any axioms
+Sat54.Tip {V : Type} [Fintype V] (G : SimpleGraph V) (x : V) : Prop
+'Sat54.Tip' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Ready {V : Type} [Fintype V] (G : SimpleGraph V) : Prop
+'Sat54.Ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Brick {V : Type} [Fintype V] (G : SimpleGraph V) : Prop
+'Sat54.Brick' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Brick.ready {V : Type} [Fintype V] {G : SimpleGraph V} (b : Sat54.Brick G) : Sat54.Ready G
+'Sat54.Brick.ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Copy {V W : Type} [Fintype V] [Fintype W] (G : SimpleGraph V) (H : SimpleGraph W) (i : V → W) : Prop
+'Sat54.Copy' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Dist.map {V W : Type} {i : V → W} (hi : Function.Injective i) {a b c d e f : V} (h : Sat54.Dist a b c d e f) :
+  Sat54.Dist (i a) (i b) (i c) (i d) (i e) (i f)
+'Sat54.Dist.map' depends on axioms: [propext]
+Sat54.HasSix.map {V W : Type} {R : V → V → Prop} {S : W → W → Prop} {i : V → W} (h : Sat54.HasSix R)
+  (hi : Function.Injective i) (hs : ∀ (u v : V), R u v → S (i u) (i v)) : Sat54.HasSix S
+'Sat54.HasSix.map' depends on axioms: [propext]
+Sat54.Copy.boost {V W : Type} [Fintype V] [Fintype W] {G : SimpleGraph V} {H : SimpleGraph W} {i : V → W}
+  (p : Sat54.Copy G H i) (x : V) (s : Sat54.HasSix (Sat54.Boost G x)) : Sat54.HasSix (Sat54.Boost H (i x))
+'Sat54.Copy.boost' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Copy.internal {V W : Type} [Fintype V] [Fintype W] {G : SimpleGraph V} {H : SimpleGraph W} {i : V → W}
+  (p : Sat54.Copy G H i) (x y : V) (s : Sat54.Saturated G) (m : Sat54.Missing H (i x) (i y)) :
+  Sat54.HasSix (Sat54.Lift H (i x) (i y))
+'Sat54.Copy.internal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Copy.crossStep {V W : Type} [Fintype V] [Fintype W] {G : SimpleGraph V} {H : SimpleGraph W} {i : V → W}
+  (p : Sat54.Copy G H i) {y : W} (out : ∀ (u : V), i u ≠ y) (x u v : V) (h : Sat54.Boost G x u v) :
+  Sat54.Lift H (i x) y (i u) (i v)
+'Sat54.Copy.crossStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Copy.crossOld {V W : Type} [Fintype V] [Fintype W] {G : SimpleGraph V} {H : SimpleGraph W} {i : V → W}
+  (p : Sat54.Copy G H i) {y : W} (out : ∀ (u : V), i u ≠ y) (x : V) (h : Sat54.HasSix (Sat54.Boost G x)) :
+  Sat54.HasSix (Sat54.Lift H (i x) y)
+'Sat54.Copy.crossOld' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Copy.crossTip {V W : Type} [Fintype V] [Fintype W] {G : SimpleGraph V} {H : SimpleGraph W} {i : V → W}
+  (p : Sat54.Copy G H i) {y : W} (out : ∀ (u : V), i u ≠ y) (x : V) (h : Sat54.Tip G x)
+  (le : Sat54.deg G x ≤ Sat54.deg H y) : Sat54.HasSix (Sat54.Lift H (i x) y)
+'Sat54.Copy.crossTip' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.lift_swap {V : Type} [Fintype V] {G : SimpleGraph V} (x y : V) : Sat54.Lift G x y = Sat54.Lift G y x
+'Sat54.lift_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Peak {V : Type} [Fintype V] (G : SimpleGraph V) (x : V) : Prop
+'Sat54.Peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Highest {V : Type} [Fintype V] (G : SimpleGraph V) (x : V) : Prop
+'Sat54.Highest' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Finish {V : Type} [Fintype V] (G : SimpleGraph V) (x y : V) : Prop
+'Sat54.Finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.CanEnd {V : Type} [Fintype V] (G : SimpleGraph V) (x : V) : Prop
+'Sat54.CanEnd' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Highest.peak {V : Type} [Fintype V] {G : SimpleGraph V} {x : V} (h : Sat54.Highest G x) : Sat54.Peak G x
+'Sat54.Highest.peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Finish.canEnd {V : Type} [Fintype V] {G : SimpleGraph V} {x y : V} (h : Sat54.Finish G x y) : Sat54.CanEnd G x
+'Sat54.Finish.canEnd' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Step.mono {V : Type} [Fintype V] {G : SimpleGraph V} {x y : V} (h : Sat54.Step G x y) :
+  Sat54.deg G x ≤ Sat54.deg G y
+'Sat54.Step.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Step.edge {V : Type} [Fintype V] {G : SimpleGraph V} {x y : V} (h : Sat54.Step G x y) : G.Adj x y
+'Sat54.Step.edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Step.ne {V : Type} [Fintype V] {G : SimpleGraph V} {x y : V} (h : Sat54.Step G x y) : x ≠ y
+'Sat54.Step.ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Step.symm {V : Type} [Fintype V] {G : SimpleGraph V} {x y : V} (h : Sat54.Step G x y)
+  (eq : Sat54.deg G x = Sat54.deg G y) : Sat54.Step G y x
+'Sat54.Step.symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Lift.peaks {V : Type} [Fintype V] {G : SimpleGraph V} {x y u v : V} (h : Sat54.Lift G x y u v)
+  (hx : Sat54.Peak G x) (hy : Sat54.Peak G y) : u ≠ x ∧ u ≠ y ∧ Sat54.Step G u v ∨ u = x ∧ v = y ∨ u = y ∧ v = x
+'Sat54.Lift.peaks' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Lift.before {V : Type} [Fintype V] {G : SimpleGraph V} {x y a b c : V} (h : Sat54.Lift G x y a b)
+  (k : Sat54.Lift G x y b c) (hx : Sat54.Peak G x) (hy : Sat54.Peak G y) (ac : a ≠ c) : Sat54.Step G a b
+'Sat54.Lift.before' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Saturated.peaks {V : Type} [Fintype V] {G : SimpleGraph V} {x y : V} (s : Sat54.Saturated G)
+  (m : Sat54.Missing G x y) (hx : Sat54.Peak G x) (hy : Sat54.Peak G y) :
+  Sat54.Finish G x y ∧ Sat54.deg G x ≤ Sat54.deg G y ∨ Sat54.Finish G y x ∧ Sat54.deg G y ≤ Sat54.deg G x
+'Sat54.Saturated.peaks' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Saturated.ban {V : Type} [Fintype V] {G : SimpleGraph V} {a b c d e f : V} (s : Sat54.Saturated G)
+  (t : Sat54.Dist a b c d e f) (ab : Sat54.Step G a b) (bc : Sat54.Step G b c) (cd : Sat54.Step G c d)
+  (de : Sat54.Step G d e) (ef : Sat54.Step G e f) : False
+'Sat54.Saturated.ban' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Saturated.extend {V : Type} [Fintype V] {G : SimpleGraph V} {a b c d e f : V} (s : Sat54.Saturated G)
+  (t : Sat54.Five (Sat54.Step G) a b c d e) (h : Sat54.Step G e f) : f = a ∨ f = b ∨ f = c ∨ f = d
+'Sat54.Saturated.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.adj_pos {V : Type} [Fintype V] {G : SimpleGraph V} {x y : V} (h : G.Adj x y) : 1 ≤ Sat54.deg G x
+'Sat54.adj_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.single {V : Type} [Fintype V] {G : SimpleGraph V} {x a b : V} (h : Sat54.deg G x ≤ 1) (ha : G.Adj x a)
+  (hb : G.Adj x b) : a = b
+'Sat54.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.two_le {V : Type} [Fintype V] {G : SimpleGraph V} {x a b : V} (ha : G.Adj x a) (hb : G.Adj x b) (ab : a ≠ b) :
+  2 ≤ Sat54.deg G x
+'Sat54.two_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.two {V : Type} [Fintype V] {G : SimpleGraph V} {x a b c : V} (h : Sat54.deg G x ≤ 2) (ha : G.Adj x a)
+  (hb : G.Adj x b) (ab : a ≠ b) (hc : G.Adj x c) : c = a ∨ c = b
+'Sat54.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.three_le {V : Type} [Fintype V] {G : SimpleGraph V} {x a b c : V} (ha : G.Adj x a) (hb : G.Adj x b)
+  (hc : G.Adj x c) (ab : a ≠ b) (ac : a ≠ c) (bc : b ≠ c) : 3 ≤ Sat54.deg G x
+'Sat54.three_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.three {V : Type} [Fintype V] {G : SimpleGraph V} {x a b c d : V} (h : Sat54.deg G x ≤ 3) (ha : G.Adj x a)
+  (hb : G.Adj x b) (hc : G.Adj x c) (ab : a ≠ b) (ac : a ≠ c) (bc : b ≠ c) (hd : G.Adj x d) : d = a ∨ d = b ∨ d = c
+'Sat54.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.other_two {V : Type} [Fintype V] {G : SimpleGraph V} {x a : V} (h : Sat54.deg G x = 2) (_ha : G.Adj x a) :
+  ∃ b, G.Adj x b ∧ a ≠ b
+'Sat54.other_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.peak_two {V : Type} [Fintype V] {G : SimpleGraph V} {x a b : V} (h : Sat54.deg G x ≤ 2) (ha : G.Adj x a)
+  (hb : G.Adj x b) (ab : a ≠ b) (da : Sat54.deg G a ≤ 2) (db : Sat54.deg G b ≤ 2) : Sat54.Peak G x
+'Sat54.peak_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Finish.blocks {V : Type} [Fintype V] {G : SimpleGraph V} {x y u : V} (s : Sat54.Saturated G)
+  (h : Sat54.Finish G x y) (low : Sat54.deg G u ≤ 2) (hx : G.Adj u x) (hy : G.Adj u y) (xy : x ≠ y)
+  (le : Sat54.deg G x ≤ Sat54.deg G u) : False
+'Sat54.Finish.blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Saturated.no_low_five {V : Type} [Fintype V] {G : SimpleGraph V} {a b c d e : V} (s : Sat54.Saturated G)
+  (p : Sat54.Five (Sat54.Step G) a b c d e) (lo : Sat54.deg G e ≤ 2) : False
+'Sat54.Saturated.no_low_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Saturated.low_meets {V : Type} [Fintype V] {G : SimpleGraph V} {x y : V} (s : Sat54.Saturated G)
+  (l : Sat54.deg G x ≤ 2) (p : Sat54.Peak G x) (hy : Sat54.Peak G y) (ne : x ≠ y) : G.Adj x y
+'Sat54.Saturated.low_meets' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Thin {V : Type} [Fintype V] (G : SimpleGraph V) (x : V) : Prop
+'Sat54.Thin' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Prefix {V : Type} [Fintype V] (G : SimpleGraph V) (x y : V) : Prop
+'Sat54.Prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Lift.notLast {V : Type} [Fintype V] {G : SimpleGraph V} {x y u v : V} (h : Sat54.Lift G x y u v)
+  (m : Sat54.Missing G x y) (p : Sat54.Peak G y) (lt : Sat54.deg G x < Sat54.deg G y) : u ≠ y
+'Sat54.Lift.notLast' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Lift.older {V : Type} [Fintype V] {G : SimpleGraph V} {x y u v : V} (h : Sat54.Lift G x y u v)
+  (m : Sat54.Missing G x y) (p : Sat54.Peak G y) (lt : Sat54.deg G x < Sat54.deg G y) (vx : v ≠ x)
+  (avoid : u ≠ x ∨ v ≠ y) : Sat54.Step G u v
+'Sat54.Lift.older' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Lift.into {V : Type} [Fintype V] {G : SimpleGraph V} {x y u : V} (h : Sat54.Lift G x y u x)
+  (m : Sat54.Missing G x y) (p : Sat54.Peak G y) (lt : Sat54.deg G x < Sat54.deg G y) :
+  G.Adj u x ∧ Sat54.deg G u ≤ Sat54.deg G x + 1
+'Sat54.Lift.into' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Lift.early {V : Type} [Fintype V] {G : SimpleGraph V} {x y a b c d : V} (h : Sat54.Lift G x y a b)
+  (k : Sat54.Lift G x y b c) (t : Sat54.Lift G x y c d) (m : Sat54.Missing G x y) (p : Sat54.Peak G y)
+  (lt : Sat54.deg G x < Sat54.deg G y) (thin : Sat54.Thin G x) (ac : a ≠ c) : Sat54.Step G a b
+'Sat54.Lift.early' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Saturated.prefix {V : Type} [Fintype V] {G : SimpleGraph V} {x y : V} (s : Sat54.Saturated G)
+  (m : Sat54.Missing G x y) (p : Sat54.Peak G y) (lt : Sat54.deg G x < Sat54.deg G y) (thin : Sat54.Thin G x) :
+  Sat54.Prefix G x y
+'Sat54.Saturated.prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.maximum {V : Type} [Fintype V] (G : SimpleGraph V) (hn : 8 ≤ Fintype.card V) : ∃ x, Sat54.Highest G x
+'Sat54.maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.uphill {V : Type} [Fintype V] {G : SimpleGraph V} {x : V} (h : ¬Sat54.Peak G x) :
+  ∃ v, G.Adj x v ∧ Sat54.deg G x < Sat54.deg G v
+'Sat54.uphill' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Saturated.max_three {V : Type} [Fintype V] {G : SimpleGraph V} {x : V} (s : Sat54.Saturated G)
+  (hn : 8 ≤ Fintype.card V) (hx : Sat54.Highest G x) : 3 ≤ Sat54.deg G x
+'Sat54.Saturated.max_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Frame {V : Type} [Fintype V] (G : SimpleGraph V) : Prop
+'Sat54.Frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Frame.high {V : Type} [Fintype V] {G : SimpleGraph V} (h : Sat54.Frame G) :
+  ∃ z, Sat54.Highest G z ∧ 3 ≤ Sat54.deg G z
+'Sat54.Frame.high' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Frame.peak_high {V : Type} [Fintype V] {G : SimpleGraph V} {x : V} (h : Sat54.Frame G) (p : Sat54.Peak G x) :
+  3 ≤ Sat54.deg G x
+'Sat54.Frame.peak_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Frame.lowUp {V : Type} [Fintype V] {G : SimpleGraph V} {x : V} (h : Sat54.Frame G) (l : Sat54.deg G x ≤ 2) :
+  ∃ y, G.Adj x y ∧ Sat54.deg G x < Sat54.deg G y
+'Sat54.Frame.lowUp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Frame.positive {V : Type} [Fintype V] {G : SimpleGraph V} (h : Sat54.Frame G) (x : V) : 1 ≤ Sat54.deg G x
+'Sat54.Frame.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Frame.third {V : Type} [Fintype V] {G : SimpleGraph V} {a b c : V} (h : Sat54.Frame G) (ab : Sat54.Step G a b)
+  (bc : Sat54.Step G b c) (ac : a ≠ c) : 3 ≤ Sat54.deg G c
+'Sat54.Frame.third' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Frame.pre_high {V : Type} [Fintype V] {G : SimpleGraph V} {x y : V} (h : Sat54.Frame G) (t : Sat54.Prefix G x y) :
+  ∃ a b c d,
+    Sat54.Dist a b c d x y ∧
+      Sat54.Step G a b ∧
+        Sat54.Step G b c ∧
+          Sat54.Step G c d ∧ G.Adj d x ∧ 3 ≤ Sat54.deg G c ∧ 3 ≤ Sat54.deg G d ∧ Sat54.deg G d ≤ Sat54.deg G x + 1
+'Sat54.Frame.pre_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Frame.leaf_meets {V : Type} [Fintype V] {G : SimpleGraph V} {x y : V} (h : Sat54.Frame G) (l : Sat54.deg G x = 1)
+  (p : Sat54.Peak G y) : G.Adj x y
+'Sat54.Frame.leaf_meets' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Frame.leaf_unique_peak {V : Type} [Fintype V] {G : SimpleGraph V} {x a b : V} (h : Sat54.Frame G)
+  (l : Sat54.deg G x = 1) (pa : Sat54.Peak G a) (pb : Sat54.Peak G b) : a = b
+'Sat54.Frame.leaf_unique_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Frame.leaf_four {V : Type} [Fintype V] {G : SimpleGraph V} {x y : V} (h : Sat54.Frame G) (l : Sat54.deg G x = 1)
+  (hz : Sat54.Highest G y) : 4 ≤ Sat54.deg G y
+'Sat54.Frame.leaf_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Frame.leaf_owner {V : Type} [Fintype V] {G : SimpleGraph V} {x y : V} (h : Sat54.Frame G) (l : Sat54.deg G x = 1)
+  (e : G.Adj x y) : Sat54.Highest G y ∧ 4 ≤ Sat54.deg G y
+'Sat54.Frame.leaf_owner' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Frame.pair_of_lows {V : Type} [Fintype V] {G : SimpleGraph V} {x y : V} (h : Sat54.Frame G) (e : G.Adj x y)
+  (a : Sat54.deg G x ≤ 2) (b : Sat54.deg G y ≤ 2) : Sat54.deg G x = 2 ∧ Sat54.deg G y = 2
+'Sat54.Frame.pair_of_lows' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Frame.pair_owner {V : Type} [Fintype V] {G : SimpleGraph V} {x a b : V} (h : Sat54.Frame G)
+  (hx : Sat54.deg G x = 2) (hp : Sat54.deg G a = 2) (e : G.Adj x a) (eb : G.Adj x b) (ne : a ≠ b) : 3 ≤ Sat54.deg G b
+'Sat54.Frame.pair_owner' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Strict {V : Type} [Fintype V] (G : SimpleGraph V) (v : V) : Prop
+'Sat54.Strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Strict.peak {V : Type} [Fintype V] {G : SimpleGraph V} {x : V} (p : Sat54.Strict G x) : Sat54.Peak G x
+'Sat54.Strict.peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Highest.strict {V : Type} [Fintype V] {G : SimpleGraph V} {x : V} (h : Sat54.Highest G x)
+  (uniq : ∀ (y : V), Sat54.Peak G y → y = x) : Sat54.Strict G x
+'Sat54.Highest.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Frame.leaf_strict {V : Type} [Fintype V] {G : SimpleGraph V} {x y : V} (h : Sat54.Frame G) (l : Sat54.deg G x = 1)
+  (e : G.Adj x y) : Sat54.Strict G y
+'Sat54.Frame.leaf_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Lift.flip {V : Type} [Fintype V] {G : SimpleGraph V} {x y a b : V} (h : Sat54.Lift G x y a b) :
+  Sat54.Lift G y x a b
+'Sat54.Lift.flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Lift.ne {V : Type} [Fintype V] {G : SimpleGraph V} {x y a b : V} (h : Sat54.Lift G x y a b)
+  (m : Sat54.Missing G x y) : a ≠ b
+'Sat54.Lift.ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Lift.oldAdj {V : Type} [Fintype V] {G : SimpleGraph V} {x y a b : V} (h : Sat54.Lift G x y a b) (ax : a ≠ x)
+  (ay : a ≠ y) : G.Adj a b
+'Sat54.Lift.oldAdj' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Lift.oldEnd {V : Type} [Fintype V] {G : SimpleGraph V} {x y a b : V} (h : Sat54.Lift G x y a b) (bx : b ≠ x)
+  (by' : b ≠ y) : G.Adj a b
+'Sat54.Lift.oldEnd' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Lift.toRight {V : Type} [Fintype V] {G : SimpleGraph V} {x y a b : V} (h : Sat54.Lift G x y a b) (bx : b ≠ x)
+  (by' : b ≠ y) : Sat54.Step G a b
+'Sat54.Lift.toRight' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Lift.start {V : Type} [Fintype V] {G : SimpleGraph V} {x y a : V} (h : Sat54.Lift G x y x a) (ay : a ≠ y)
+  (m : Sat54.Missing G x y) : G.Adj x a ∧ Sat54.deg G x < Sat54.deg G a
+'Sat54.Lift.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Lift.strict_stop {V : Type} [Fintype V] {G : SimpleGraph V} {x y z u : V} (h : Sat54.Lift G x y z u)
+  (s : Sat54.Strict G z) (dx : Sat54.deg G x + 1 < Sat54.deg G z) (dy : Sat54.deg G y + 1 < Sat54.deg G z) : False
+'Sat54.Lift.strict_stop' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Saturated.hit {V : Type} [Fintype V] {G : SimpleGraph V} {x y a b c d e f : V} (s : Sat54.Saturated G)
+  (p : Sat54.Route (Sat54.Lift G x y) a b c d e f) :
+  b = x ∨ b = y ∨ c = x ∨ c = y ∨ d = x ∨ d = y ∨ e = x ∨ e = y ∨ f = x ∨ f = y
+'Sat54.Saturated.hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Caged {V : Type} (R : V → V → Prop) (x y : V) : Prop
+'Sat54.Caged' does not depend on any axioms
+Sat54.cage_mid {V : Type} {x y a b c d e : V} {R : V → V → Prop} (hx : Sat54.Caged R x y) (hy : Sat54.Caged R y x)
+  (ab : R a b) (bc : R b c) (cd : R c d) (de : R d e) (bd : b ≠ d) : b ≠ x ∧ b ≠ y ∧ c ≠ x ∧ c ≠ y ∧ d ≠ x ∧ d ≠ y
+'Sat54.cage_mid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Saturated.no_cage {V : Type} [Fintype V] {G : SimpleGraph V} {x y : V} (s : Sat54.Saturated G)
+  (m : Sat54.Missing G x y) (hx : Sat54.Caged (Sat54.Lift G x y) x y) (hy : Sat54.Caged (Sat54.Lift G y x) y x) : False
+'Sat54.Saturated.no_cage' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Ear {V : Type} [Fintype V] (G : SimpleGraph V) (x z : V) : Prop
+'Sat54.Ear' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Ear.low {V : Type} [Fintype V] {G : SimpleGraph V} {x z : V} (h : Sat54.Ear G x z) : Sat54.deg G x ≤ 2
+'Sat54.Ear.low' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Ear.next {V : Type} [Fintype V] {G : SimpleGraph V} {x z a : V} (h : Sat54.Ear G x z) (dz : 4 ≤ Sat54.deg G z)
+  (xa : G.Adj x a) : a = z ∨ Sat54.deg G x = 2 ∧ Sat54.deg G a = 2
+'Sat54.Ear.next' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Frame.pairSource {V : Type} [Fintype V] {G : SimpleGraph V} {x y a b : V} (t : Sat54.Frame G)
+  (m : Sat54.Missing G x y) (ba : G.Adj b x) (dx : Sat54.deg G x = 2) (db : Sat54.deg G b = 2)
+  (ab : Sat54.Lift G x y a b) : False
+'Sat54.Frame.pairSource' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Frame.ear_cage {V : Type} [Fintype V] {G : SimpleGraph V} {x y z : V} (t : Sat54.Frame G)
+  (m : Sat54.Missing G x y) (hx : Sat54.Ear G x z) (hy : Sat54.Ear G y z) (s : Sat54.Strict G z)
+  (dz : 4 ≤ Sat54.deg G z) : Sat54.Caged (Sat54.Lift G x y) x y
+'Sat54.Frame.ear_cage' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Paired {V : Type} [Fintype V] (G : SimpleGraph V) (x : V) : Prop
+'Sat54.Paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Port {V : Type} [Fintype V] (G : SimpleGraph V) (v : V) : Prop
+'Sat54.Port' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Frame.ears {V : Type} [Fintype V] {G : SimpleGraph V} {x y z : V} (t : Sat54.Frame G) (hx : Sat54.Ear G x z)
+  (hy : Sat54.Ear G y z) (s : Sat54.Strict G z) (dz : 4 ≤ Sat54.deg G z) (ne : x ≠ y) : G.Adj x y
+'Sat54.Frame.ears' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Frame.one_leaf {V : Type} [Fintype V] {G : SimpleGraph V} {x y : V} (t : Sat54.Frame G) (lx : Sat54.deg G x = 1)
+  (ly : Sat54.deg G y = 1) : x = y
+'Sat54.Frame.one_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Frame.leaf_no_port {V : Type} [Fintype V] {G : SimpleGraph V} {x z : V} (t : Sat54.Frame G)
+  (lx : Sat54.deg G x = 1) (pz : Sat54.Highest G z) : ¬Sat54.Port G z
+'Sat54.Frame.leaf_no_port' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Paired.thin {V : Type} [Fintype V] {G : SimpleGraph V} {x : V} (p : Sat54.Paired G x) : Sat54.Thin G x
+'Sat54.Paired.thin' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Frame.paired_up {V : Type} [Fintype V] {G : SimpleGraph V} {x : V} (t : Sat54.Frame G) (p : Sat54.Paired G x) :
+  ∃ v, G.Adj x v ∧ 3 ≤ Sat54.deg G v
+'Sat54.Frame.paired_up' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Paired.only {V : Type} [Fintype V] {G : SimpleGraph V} {x u v : V} (p : Sat54.Paired G x) (xu : G.Adj x u)
+  (xv : G.Adj x v) (du : 3 ≤ Sat54.deg G u) (dv : 3 ≤ Sat54.deg G v) : u = v
+'Sat54.Paired.only' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Frame.force {V : Type} [Fintype V] {G : SimpleGraph V} {x y v : V} (t : Sat54.Frame G) (p : Sat54.Paired G x)
+  (vx : G.Adj v x) (dv : 3 ≤ Sat54.deg G v) (peak : Sat54.Peak G y) (ne : v ≠ y) :
+  Sat54.deg G v = 3 ∧
+    ∃ a b c, Sat54.Dist a b c v x y ∧ Sat54.Step G a b ∧ Sat54.Step G b c ∧ G.Adj c v ∧ Sat54.deg G c = 3
+'Sat54.Frame.force' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Frame.port_unique {V : Type} [Fintype V] {G : SimpleGraph V} {y z : V} (t : Sat54.Frame G) (port : Sat54.Port G z)
+  (dz : 4 ≤ Sat54.deg G z) (peak : Sat54.Peak G y) : y = z
+'Sat54.Frame.port_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Cub {V : Type} [Fintype V] (G : SimpleGraph V) (v : V) : Prop
+'Sat54.Cub' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Dedge {V : Type} [Fintype V] (G : SimpleGraph V) (a b : V) : Prop
+'Sat54.Dedge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Cub.hi {V : Type} [Fintype V] {G : SimpleGraph V} {v : V} (d : Sat54.Cub G v) : 3 ≤ Sat54.deg G v
+'Sat54.Cub.hi' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Cub.lo {V : Type} [Fintype V] {G : SimpleGraph V} {v : V} (d : Sat54.Cub G v) : Sat54.deg G v ≤ 3
+'Sat54.Cub.lo' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Dedge.inc {V : Type} [Fintype V] {G : SimpleGraph V} {a b : V} (h : Sat54.Dedge G a b) : Sat54.Step G a b
+'Sat54.Dedge.inc' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Dedge.rev {V : Type} [Fintype V] {G : SimpleGraph V} {a b : V} (h : Sat54.Dedge G a b) : Sat54.Dedge G b a
+'Sat54.Dedge.rev' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Dedge.ne {V : Type} [Fintype V] {G : SimpleGraph V} {a b : V} (h : Sat54.Dedge G a b) : a ≠ b
+'Sat54.Dedge.ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Cub.more {V : Type} [Fintype V] {G : SimpleGraph V} {x : V} (h : Sat54.Cub G x) (a b : V) :
+  ∃ c, G.Adj x c ∧ c ≠ a ∧ c ≠ b
+'Sat54.Cub.more' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Cub.cap {V : Type} [Fintype V] {G : SimpleGraph V} {x a b c : V} (h : Sat54.Cub G x) (ha : G.Adj x a)
+  (hb : G.Adj x b) (hc : G.Adj x c) (ab : a ≠ b) (ac : a ≠ c) (bc : b ≠ c) {d : V} (hd : G.Adj x d) :
+  d = a ∨ d = b ∨ d = c
+'Sat54.Cub.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Saturated.fifth {V : Type} [Fintype V] {G : SimpleGraph V} {x a b c d e : V} (s : Sat54.Saturated G)
+  (p : Sat54.Five (Sat54.Dedge G) a b c d e) (ex : G.Adj e x) : x = a ∨ x = b ∨ x = c ∨ x = d
+'Sat54.Saturated.fifth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Five.back {V : Type} {a b c d e : V} {R : V → V → Prop} (p : Sat54.Five R a b c d e)
+  (r : ∀ {u v : V}, R u v → R v u) : Sat54.Five R e d c b a
+'Sat54.Five.back' does not depend on any axioms
+Sat54.Saturated.close5 {V : Type} [Fintype V] {G : SimpleGraph V} {a b c d e : V} (s : Sat54.Saturated G)
+  (p : Sat54.Five (Sat54.Dedge G) a b c d e) : G.Adj a e
+'Sat54.Saturated.close5' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Saturated.chord5 {V : Type} [Fintype V] {G : SimpleGraph V} {a b c d e : V} (s : Sat54.Saturated G)
+  (p : Sat54.Five (Sat54.Dedge G) a b c d e) (ch : G.Adj a c) : False
+'Sat54.Saturated.chord5' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Saturated.no5D {V : Type} [Fintype V] {G : SimpleGraph V} {a b c d e : V} (s : Sat54.Saturated G)
+  (p : Sat54.Five (Sat54.Dedge G) a b c d e) : False
+'Sat54.Saturated.no5D' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Saturated.first_low {V : Type} [Fintype V] {G : SimpleGraph V} {a b c d e : V} (s : Sat54.Saturated G)
+  (p : Sat54.Five (Sat54.Step G) a b c d e) (he : Sat54.Cub G e) : Sat54.deg G a ≤ 2
+'Sat54.Saturated.first_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Saturated.fork_tail {V : Type} [Fintype V] {G : SimpleGraph V} {x y z : V} (s : Sat54.Saturated G)
+  (p : Sat54.Finish G x y) (zx : Sat54.Dedge G z x) (zy : Sat54.Dedge G z y) :
+  ∃ a b c, Sat54.Dist a b c z x y ∧ Sat54.Step G a b ∧ Sat54.Step G b c ∧ Sat54.Step G c z
+'Sat54.Saturated.fork_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Frame.fork_block {V : Type} [Fintype V] {G : SimpleGraph V} {x y z u : V} (h : Sat54.Frame G)
+  (p : Sat54.Finish G x y) (zx : Sat54.Dedge G z x) (zy : Sat54.Dedge G z y) (xu : Sat54.Dedge G x u) (uz : u ≠ z)
+  (uy : u ≠ y) : False
+'Sat54.Frame.fork_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Frame.fork {V : Type} [Fintype V] {G : SimpleGraph V} {x y z u : V} (h : Sat54.Frame G) (px : Sat54.Peak G x)
+  (py : Sat54.Peak G y) (zx : Sat54.Dedge G z x) (zy : Sat54.Dedge G z y) (xu : Sat54.Dedge G x u) (xy : x ≠ y)
+  (uz : u ≠ z) (uy : u ≠ y) : G.Adj x y
+'Sat54.Frame.fork' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Run {V : Type} [Fintype V] (G : SimpleGraph V) (a b c d : V) : Prop
+'Sat54.Run' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Run.rev {V : Type} [Fintype V] {G : SimpleGraph V} {a b c d : V} (r : Sat54.Run G a b c d) : Sat54.Run G d c b a
+'Sat54.Run.rev' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Cub.peak3 {V : Type} [Fintype V] {G : SimpleGraph V} {x a b c : V} (h : Sat54.Cub G x) (xa : G.Adj x a)
+  (xb : G.Adj x b) (xc : G.Adj x c) (ab : a ≠ b) (ac : a ≠ c) (bc : b ≠ c) (da : Sat54.deg G a ≤ 3)
+  (db : Sat54.deg G b ≤ 3) (dc : Sat54.deg G c ≤ 3) : Sat54.Peak G x
+'Sat54.Cub.peak3' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Run.endcap {V : Type} [Fintype V] {G : SimpleGraph V} {x a b c d u : V} (r : Sat54.Run G a b c d)
+  (h : Sat54.Saturated G) (xa : G.Adj x a) (dx : Sat54.deg G x ≤ 2) (du : G.Adj d u) (hi : 3 ≤ Sat54.deg G u) :
+  u = a ∨ u = b ∨ u = c
+'Sat54.Run.endcap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Run.lastPeak {V : Type} [Fintype V] {G : SimpleGraph V} {x a b c d : V} (r : Sat54.Run G a b c d)
+  (h : Sat54.Saturated G) (xa : G.Adj x a) (dx : Sat54.deg G x ≤ 2) : Sat54.Peak G d
+'Sat54.Run.lastPeak' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Run.firstPeak {V : Type} [Fintype V] {G : SimpleGraph V} {x a b c d : V} (r : Sat54.Run G a b c d)
+  (h : Sat54.Saturated G) (xa : G.Adj x a) (dx : Sat54.deg G x ≤ 2) : Sat54.Peak G a
+'Sat54.Run.firstPeak' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Run.interior {V : Type} [Fintype V] {G : SimpleGraph V} {a b c d u : V} (r : Sat54.Run G a b c d)
+  (h : Sat54.Frame G) (pd : Sat54.Peak G d) (ub : Sat54.Step G u b) : u = a ∨ u = c ∨ u = d
+'Sat54.Run.interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Run.noEnd {V : Type} [Fintype V] {G : SimpleGraph V} {a b c d : V} (r : Sat54.Run G a b c d) (h : Sat54.Frame G)
+  (pa : Sat54.Peak G a) (pd : Sat54.Peak G d) (avoid : ∀ (u : V), G.Adj a u → 3 ≤ Sat54.deg G u → u = d ∨ u = c ∨ u = b)
+  (p : Sat54.Finish G a d) : False
+'Sat54.Run.noEnd' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Run.noLow {V : Type} [Fintype V] {G : SimpleGraph V} {x a b c d : V} (r : Sat54.Run G a b c d) (h : Sat54.Frame G)
+  (xa : G.Adj x a) (dx : Sat54.deg G x ≤ 2) : False
+'Sat54.Run.noLow' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Corner {V : Type} [Fintype V] (G : SimpleGraph V) (v : V) : Prop
+'Sat54.Corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Tri {V : Type} [Fintype V] (G : SimpleGraph V) (a b c : V) : Prop
+'Sat54.Tri' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Tri.rot {V : Type} [Fintype V] {G : SimpleGraph V} {a b c : V} (t : Sat54.Tri G a b c) : Sat54.Tri G b c a
+'Sat54.Tri.rot' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Tri.rev {V : Type} [Fintype V] {G : SimpleGraph V} {a b c : V} (t : Sat54.Tri G a b c) : Sat54.Tri G a c b
+'Sat54.Tri.rev' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Dedge.bound {V : Type} [Fintype V] {G : SimpleGraph V} {x a b c u : V} (p : Sat54.Dedge G a b)
+  (q : Sat54.Dedge G b c) (ac : a ≠ c) (t : Sat54.Frame G) (xa : G.Adj x a) (dx : Sat54.deg G x ≤ 2)
+  (cu : Sat54.Dedge G c u) : u = a ∨ u = b
+'Sat54.Dedge.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Frame.five_cubic {V : Type} [Fintype V] {G : SimpleGraph V} {a b c d e : V} (h : Sat54.Frame G)
+  (p : Sat54.Five (Sat54.Step G) a b c d e) (he : Sat54.Cub G e) :
+  Sat54.Paired G b ∧ Sat54.Dedge G c d ∧ Sat54.Dedge G d e
+'Sat54.Frame.five_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Frame.finish_cubic {V : Type} [Fintype V] {G : SimpleGraph V} {e f : V} (h : Sat54.Frame G) (he : Sat54.Cub G e)
+  (p : Sat54.Finish G e f) :
+  ∃ a b c d, Sat54.Dist a b c d e f ∧ Sat54.Paired G b ∧ G.Adj b c ∧ Sat54.Dedge G c d ∧ Sat54.Dedge G d e
+'Sat54.Frame.finish_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Tri.last {V : Type} [Fintype V] {G : SimpleGraph V} {x a b c u : V} (t : Sat54.Tri G a b c) (h : Sat54.Frame G)
+  (ax : G.Adj a x) (px : Sat54.Paired G x) (cu : G.Adj c u) (hi : 3 ≤ Sat54.deg G u) : u = a ∨ u = b
+'Sat54.Tri.last' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Tri.last_peak {V : Type} [Fintype V] {G : SimpleGraph V} {x a b c : V} (t : Sat54.Tri G a b c) (h : Sat54.Frame G)
+  (ax : G.Adj a x) (px : Sat54.Paired G x) : Sat54.Peak G c
+'Sat54.Tri.last_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Tri.middle {V : Type} [Fintype V] {G : SimpleGraph V} {x a b c : V} (t : Sat54.Tri G a b c) (h : Sat54.Frame G)
+  (ax : G.Adj a x) (px : Sat54.Paired G x) : Sat54.Corner G b
+'Sat54.Tri.middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Frame.middle_peak {V : Type} [Fintype V] {G : SimpleGraph V} {x a b c : V} (h : Sat54.Frame G) (ax : G.Adj a x)
+  (p : Sat54.Paired G x) (ab : Sat54.Dedge G a b) (bc : Sat54.Dedge G b c) (ac : a ≠ c) (pc : Sat54.Peak G c) :
+  Sat54.Peak G b
+'Sat54.Frame.middle_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Frame.close_triangle {V : Type} [Fintype V] {G : SimpleGraph V} {x a b c : V} (h : Sat54.Frame G) (ax : G.Adj a x)
+  (p : Sat54.Paired G x) (ab : Sat54.Dedge G a b) (bc : Sat54.Dedge G b c) (ac : a ≠ c) (pc : Sat54.Peak G c) :
+  Sat54.Tri G a b c
+'Sat54.Frame.close_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Frame.can_corner {V : Type} [Fintype V] {G : SimpleGraph V} {x : V} (h : Sat54.Frame G) (cx : Sat54.Cub G x)
+  (p : Sat54.Peak G x) (endx : Sat54.CanEnd G x) :
+  ∃ a b, Sat54.Tri G x a b ∧ Sat54.Corner G x ∧ Sat54.Corner G a ∧ Sat54.Corner G b
+'Sat54.Frame.can_corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Frame.ports_triangle {V : Type} [Fintype V] {G : SimpleGraph V} {x a b c : V} (h : Sat54.Frame G) (ax : G.Adj a x)
+  (p : Sat54.Paired G x) (ab : Sat54.Dedge G a b) (ac : Sat54.Dedge G a c) (pb : Sat54.Peak G b) (pc : Sat54.Peak G c)
+  (bc : b ≠ c) : Sat54.Tri G a b c
+'Sat54.Frame.ports_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Frame.higher_corner {V : Type} [Fintype V] {G : SimpleGraph V} {x : V} (h : Sat54.Frame G) (c : Sat54.Cub G x)
+  (p : Sat54.Peak G x) (y : V) (hi : 4 ≤ Sat54.deg G y) (q : Sat54.Peak G y) :
+  ∃ a b, Sat54.Tri G x a b ∧ Sat54.Corner G x ∧ Sat54.Corner G a ∧ Sat54.Corner G b
+'Sat54.Frame.higher_corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Frame.small_other {V : Type} [Fintype V] {G : SimpleGraph V} {a : V} (h : Sat54.Frame G) (ca : Sat54.Cub G a)
+  (lim : ∀ (v : V), Sat54.deg G v ≤ 3) : ∃ v, Sat54.Cub G v ∧ a ≠ v
+'Sat54.Frame.small_other' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Frame.ring {V : Type} [Fintype V] {G : SimpleGraph V} {a : V} (h : Sat54.Frame G) (corner : Sat54.Corner G a) :
+  ∃ b c, Sat54.Tri G a b c ∧ Sat54.Corner G b ∧ Sat54.Corner G c
+'Sat54.Frame.ring' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Frame.corner_adj {V : Type} [Fintype V] {G : SimpleGraph V} {x y : V} (h : Sat54.Frame G) (cx : Sat54.Corner G x)
+  (adj : G.Adj x y) (hy : 3 ≤ Sat54.deg G y) : Sat54.Corner G y
+'Sat54.Frame.corner_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Frame.corner_low {V : Type} [Fintype V] {G : SimpleGraph V} {x y : V} (h : Sat54.Frame G) (cx : Sat54.Corner G x)
+  (adj : G.Adj x y) (hy : Sat54.deg G y ≤ 2) : Sat54.Paired G y
+'Sat54.Frame.corner_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Frame.peak_corner {V : Type} [Fintype V] {G : SimpleGraph V} {x : V} (h : Sat54.Frame G) (cx : Sat54.Cub G x)
+  (px : Sat54.Peak G x) (z : V) (hz : 4 ≤ Sat54.deg G z) : Sat54.Corner G x
+'Sat54.Frame.peak_corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Frame.no_corner {V : Type} [Fintype V] {G : SimpleGraph V} {x : V} (h : Sat54.Frame G) (cx : Sat54.Cub G x)
+  (nx : ¬Sat54.Corner G x) : ¬Sat54.CanEnd G x
+'Sat54.Frame.no_corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Outer {V : Type} [Fintype V] (G : SimpleGraph V) (x : V) : Prop
+'Sat54.Outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Joined {V : Type} [Fintype V] (G : SimpleGraph V) (x : V) : Prop
+'Sat54.Joined' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Bare {V : Type} [Fintype V] (G : SimpleGraph V) (x : V) : Prop
+'Sat54.Bare' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.UpperV {V : Type} [Fintype V] (G : SimpleGraph V) (x : V) : Prop
+'Sat54.UpperV' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Outer.far {V : Type} [Fintype V] {G : SimpleGraph V} {u v : V} (o : Sat54.Outer G v) (t : Sat54.Frame G)
+  (e : G.Adj v u) (c : Sat54.Cub G u) : Sat54.Outer G u
+'Sat54.Outer.far' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Outer.up {V : Type} [Fintype V] {G : SimpleGraph V} {v : V} (o : Sat54.Outer G v) (t : Sat54.Frame G) (z : V)
+  (hi : Sat54.UpperV G z) : ∃ a, G.Adj v a ∧ Sat54.UpperV G a
+'Sat54.Outer.up' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Joined.up {V : Type} [Fintype V] {G : SimpleGraph V} {v : V} (j : Sat54.Joined G v) :
+  ∃ a, G.Adj v a ∧ Sat54.UpperV G a
+'Sat54.Joined.up' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.paired_path {V : Type} [Fintype V] {G : SimpleGraph V} {x z u v : V} (p : Sat54.Paired G x) (vx : G.Adj v x)
+  (vu : Sat54.Dedge G v u) (uz : G.Adj u z) (hi : 3 ≤ Sat54.deg G z) (nz : v ≠ z) :
+  ∃ y, Sat54.Five (Sat54.Step G) y x v u z
+'Sat54.paired_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Port.strict {V : Type} [Fintype V] {G : SimpleGraph V} {z u v : V} (p : Sat54.Port G v) (t : Sat54.Frame G)
+  (vu : Sat54.Dedge G v u) (uz : G.Adj u z) (hi : Sat54.UpperV G z) : Sat54.Strict G z
+'Sat54.Port.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Joined.mate {V : Type} [Fintype V] {G : SimpleGraph V} {v : V} (j : Sat54.Joined G v) (t : Sat54.Frame G) :
+  ∃ u, G.Adj v u ∧ Sat54.Joined G u
+'Sat54.Joined.mate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Fan {V : Type} [Fintype V] (G : SimpleGraph V) (v u x z : V) : Prop
+'Sat54.Fan' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Joined.fan {V : Type} [Fintype V] {G : SimpleGraph V} {v : V} (j : Sat54.Joined G v) (t : Sat54.Frame G) :
+  ∃ u x z, Sat54.Fan G v u x z
+'Sat54.Joined.fan' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Fan.all {V : Type} [Fintype V] {G : SimpleGraph V} {x z u v w : V} (f : Sat54.Fan G v u x z) (vw : G.Adj v w) :
+  w = u ∨ w = x ∨ w = z
+'Sat54.Fan.all' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Fan.cubic {V : Type} [Fintype V] {G : SimpleGraph V} {x z u v w : V} (f : Sat54.Fan G v u x z) (vw : G.Adj v w)
+  (cw : Sat54.Cub G w) : w = u
+'Sat54.Fan.cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Fan.top {V : Type} [Fintype V] {G : SimpleGraph V} {x z u v w : V} (f : Sat54.Fan G v u x z) (vw : G.Adj v w)
+  (cw : Sat54.UpperV G w) : w = z
+'Sat54.Fan.top' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Fan.bottom {V : Type} [Fintype V] {G : SimpleGraph V} {x z u v w : V} (f : Sat54.Fan G v u x z) (vw : G.Adj v w)
+  (cw : Sat54.deg G w ≤ 2) : w = x
+'Sat54.Fan.bottom' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Fan.other {V : Type} [Fintype V] {G : SimpleGraph V} {x z u v : V} (f : Sat54.Fan G v u x z) (t : Sat54.Frame G) :
+  ∃ p q, Sat54.Fan G u v p q
+'Sat54.Fan.other' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Fan.with_low {V : Type} [Fintype V] {G : SimpleGraph V} {x z u v : V} (f : Sat54.Fan G v u x z)
+  (t : Sat54.Frame G) (a : V) (l : Sat54.deg G a = 1) : ∃ p, Sat54.Fan G u v p z
+'Sat54.Fan.with_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Fan.not_leaf {V : Type} [Fintype V] {G : SimpleGraph V} {x y z u v : V} (f : Sat54.Fan G v u x z)
+  (t : Sat54.Frame G) (l : Sat54.deg G y = 1) : Sat54.Missing G x y
+'Sat54.Fan.not_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Frame.no_leaf_in {V : Type} [Fintype V] {G : SimpleGraph V} {x y a b : V} (t : Sat54.Frame G)
+  (p : Sat54.Paired G x) (l : Sat54.deg G y = 1) (r : Sat54.Lift G x y a b) : b ≠ y
+'Sat54.Frame.no_leaf_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Fan.in2 {V : Type} [Fintype V] {G : SimpleGraph V} {x y z a b u v : V} (f₁ : Sat54.Fan G v u x z)
+  (t : Sat54.Frame G) (l : Sat54.deg G y = 1) (ab : Sat54.Lift G x y a b) (bx : Sat54.Lift G x y b x) : b = v
+'Sat54.Fan.in2' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Fan.out1 {V : Type} [Fintype V] {G : SimpleGraph V} {x y z a u v : V} (f₁ : Sat54.Fan G v u x z)
+  (t : Sat54.Frame G) (l : Sat54.deg G y = 1) (xa : Sat54.Lift G x y x a) : a = v
+'Sat54.Fan.out1' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Fan.stop' {V : Type} [Fintype V] {G : SimpleGraph V} {x y z a u v : V} (f₁ : Sat54.Fan G v u x z)
+  (l : Sat54.deg G y = 1) (za : Sat54.Lift G x y z a) : False
+'Sat54.Fan.stop'' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Fan.out4 {V : Type} [Fintype V] {G : SimpleGraph V} {x y z a b c d u v : V} (f₁ : Sat54.Fan G v u x z)
+  (t : Sat54.Frame G) (l : Sat54.deg G y = 1) (xa : Sat54.Lift G x y x a) (ab : Sat54.Lift G x y a b)
+  (bc : Sat54.Lift G x y b c) (cd : Sat54.Lift G x y c d) (xb : x ≠ b) (xc : x ≠ c) (ac : a ≠ c) : False
+'Sat54.Fan.out4' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Fan.noMid {V : Type} [Fintype V] {G : SimpleGraph V} {x y z a b c d u v : V} (f₁ : Sat54.Fan G v u x z)
+  (t : Sat54.Frame G) (l : Sat54.deg G y = 1) (ab : Sat54.Lift G x y a b) (bc : Sat54.Lift G x y b c)
+  (cd : Sat54.Lift G x y c d) (bd : b ≠ d) : c ≠ x
+'Sat54.Fan.noMid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Fan.noEnd {V : Type} [Fintype V] {G : SimpleGraph V} {x y z a b c d e u v : V} (f₁ : Sat54.Fan G v u x z)
+  (t : Sat54.Frame G) (l : Sat54.deg G y = 1) (ds : Sat54.Dist a b c d e x) (ab : Sat54.Lift G x y a b)
+  (bc : Sat54.Lift G x y b c) (cd : Sat54.Lift G x y c d) (de : Sat54.Lift G x y d e) (ex : Sat54.Lift G x y e x) :
+  False
+'Sat54.Fan.noEnd' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Fan.impossible {V : Type} [Fintype V] {G : SimpleGraph V} {x y z u v : V} (f₁ : Sat54.Fan G v u x z)
+  (t : Sat54.Frame G) (l : Sat54.deg G y = 1) : False
+'Sat54.Fan.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Frame.leaf_no_joined {V : Type} [Fintype V] {G : SimpleGraph V} {y v : V} (t : Sat54.Frame G)
+  (l : Sat54.deg G y = 1) (j : Sat54.Joined G v) : False
+'Sat54.Frame.leaf_no_joined' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Frame.leaf_no_upperPort {V : Type} [Fintype V] {G : SimpleGraph V} {x y : V} (t : Sat54.Frame G)
+  (l : Sat54.deg G y = 1) (big : Sat54.UpperV G x) (p : Sat54.Port G x) : False
+'Sat54.Frame.leaf_no_upperPort' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Frame.leaf_no_corner {V : Type} [Fintype V] {G : SimpleGraph V} {x y : V} (t : Sat54.Frame G)
+  (l : Sat54.deg G y = 1) (c : Sat54.Corner G x) : False
+'Sat54.Frame.leaf_no_corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.verts {V : Type} [Fintype V] (P : V → Prop) : Finset V
+'Sat54.verts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.num {V : Type} [Fintype V] (P : V → Prop) : ℕ
+'Sat54.num' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.targets {V : Type} [Fintype V] (G : SimpleGraph V) (P : V → Prop) (x : V) : Finset V
+'Sat54.targets' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.hits {V : Type} [Fintype V] (G : SimpleGraph V) (P : V → Prop) (x : V) : ℕ
+'Sat54.hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.block {V : Type} [Fintype V] (P : V → Prop) (f : V → ℕ) : ℕ
+'Sat54.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.flow {V : Type} [Fintype V] (G : SimpleGraph V) (P Q : V → Prop) : ℕ
+'Sat54.flow' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.mem_verts {V : Type} [Fintype V] {x : V} {P : V → Prop} : x ∈ Sat54.verts P ↔ P x
+'Sat54.mem_verts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.mem_targets {V : Type} [Fintype V] {G : SimpleGraph V} {x y : V} {P : V → Prop} :
+  y ∈ Sat54.targets G P x ↔ G.Adj x y ∧ P y
+'Sat54.mem_targets' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.nzero {V : Type} [Fintype V] {P : V → Prop} : Sat54.num P = 0 ↔ ∀ (x : V), ¬P x
+'Sat54.nzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.npos {V : Type} [Fintype V] {P : V → Prop} : 0 < Sat54.num P ↔ ∃ x, P x
+'Sat54.npos' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.nu {V : Type} [Fintype V] {x y : V} {P : V → Prop} (hx : P x) (hy : P y) (n : Sat54.num P ≤ 1) : x = y
+'Sat54.nu' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.nOne {V : Type} [Fintype V] {P : V → Prop} (h : Sat54.num P = 1) : ∃ x, P x ∧ ∀ (y : V), P y → y = x
+'Sat54.nOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.nTwo {V : Type} [Fintype V] {P : V → Prop} (h : Sat54.num P = 2) :
+  ∃ x y, P x ∧ P y ∧ x ≠ y ∧ ∀ (w : V), P w → w = x ∨ w = y
+'Sat54.nTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.hits_eq {V : Type} [Fintype V] {G : SimpleGraph V} {x : V} {P : V → Prop} {f : Finset V}
+  (h : ∀ (y : V), G.Adj x y ∧ P y ↔ y ∈ f) : Sat54.hits G P x = f.card
+'Sat54.hits_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.hz {V : Type} [Fintype V] {G : SimpleGraph V} {x : V} {P : V → Prop} (h : ∀ (y : V), G.Adj x y → ¬P y) :
+  Sat54.hits G P x = 0
+'Sat54.hz' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.hp {V : Type} [Fintype V] {G : SimpleGraph V} {x y : V} {P : V → Prop} (xy : G.Adj x y) (py : P y) :
+  1 ≤ Sat54.hits G P x
+'Sat54.hp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.ho {V : Type} [Fintype V] {G : SimpleGraph V} {x y : V} {P : V → Prop} (xy : G.Adj x y) (py : P y)
+  (h : ∀ (z : V), G.Adj x z → P z → z = y) : Sat54.hits G P x = 1
+'Sat54.ho' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.hit_count {V : Type} [Fintype V] (G : SimpleGraph V) (P : V → Prop) (x : V) :
+  Sat54.hits G P x = ∑ y ∈ Sat54.nb G x, if P y then 1 else 0
+'Sat54.hit_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.hit_count' {V : Type} [Fintype V] (G : SimpleGraph V) (P : V → Prop) (x : V) :
+  Sat54.hits G P x = ∑ y ∈ Sat54.verts P, if G.Adj x y then 1 else 0
+'Sat54.hit_count'' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.flow_swap {V : Type} [Fintype V] (G : SimpleGraph V) (P Q : V → Prop) : Sat54.flow G P Q = Sat54.flow G Q P
+'Sat54.flow_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.part {V : Type} (G : SimpleGraph V) (P : V → Prop) : SimpleGraph V
+'Sat54.part' does not depend on any axioms
+Sat54.part_nb {V : Type} [Fintype V] (G : SimpleGraph V) (P : V → Prop) (x : V) :
+  Sat54.nb (Sat54.part G P) x = if P x then Sat54.targets G P x else ∅
+'Sat54.part_nb' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.flow_even {V : Type} [Fintype V] (G : SimpleGraph V) (P : V → Prop) :
+  Sat54.flow G P P = 2 * Sat54.size (Sat54.part G P)
+'Sat54.flow_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.blockConst {V : Type} [Fintype V] {P : V → Prop} {f : V → ℕ} {c : ℕ} (h : ∀ (x : V), P x → f x = c) :
+  Sat54.block P f = Sat54.num P * c
+'Sat54.blockConst' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.blockLe {V : Type} [Fintype V] {P : V → Prop} {f : V → ℕ} {c : ℕ} (h : ∀ (x : V), P x → c ≤ f x) :
+  Sat54.num P * c ≤ Sat54.block P f
+'Sat54.blockLe' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.valLe {V : Type} [Fintype V] {x : V} {P : V → Prop} {f : V → ℕ} (px : P x) : f x ≤ Sat54.block P f
+'Sat54.valLe' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.empty_block {V : Type} [Fintype V] {P : V → Prop} {f : V → ℕ} (h : Sat54.num P = 0) : Sat54.block P f = 0
+'Sat54.empty_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.one_block {V : Type} [Fintype V] {x : V} {P : V → Prop} {f : V → ℕ} (h : Sat54.num P = 1) (px : P x) :
+  Sat54.block P f = f x
+'Sat54.one_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.flowOne {V : Type} [Fintype V] {G : SimpleGraph V} {P Q : V → Prop} (h : ∀ (x : V), P x → Sat54.hits G Q x = 1) :
+  Sat54.flow G P Q = Sat54.num P
+'Sat54.flowOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.flowZero {V : Type} [Fintype V] {G : SimpleGraph V} {P Q : V → Prop}
+  (h : ∀ (x : V), P x → ∀ (y : V), G.Adj x y → ¬Q y) : Sat54.flow G P Q = 0
+'Sat54.flowZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.flowPos {V : Type} [Fintype V] {G : SimpleGraph V} {x y : V} {P Q : V → Prop} (px : P x) (xy : G.Adj x y)
+  (qy : Q y) : 1 ≤ Sat54.flow G P Q
+'Sat54.flowPos' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.noLoop {V : Type} [Fintype V] {P : V → Prop} (G : SimpleGraph V) (h : Sat54.num P ≤ 1) : Sat54.flow G P P = 0
+'Sat54.noLoop' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.flowWitness {V : Type} [Fintype V] {G : SimpleGraph V} {P Q : V → Prop} (h : 0 < Sat54.flow G P Q) :
+  ∃ x y, P x ∧ Q y ∧ G.Adj x y
+'Sat54.flowWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.flag {V : Type} (P : V → Prop) (x : V) : ℕ
+'Sat54.flag' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.flag_sum {V : Type} [Fintype V] (P : V → Prop) : ∑ x, Sat54.flag P x = Sat54.num P
+'Sat54.flag_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.flag_nb {V : Type} [Fintype V] (G : SimpleGraph V) (P : V → Prop) (x : V) :
+  ∑ y ∈ Sat54.nb G x, Sat54.flag P y = Sat54.hits G P x
+'Sat54.flag_nb' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.mask_sum {V : Type} [Fintype V] (P : V → Prop) (f : V → ℕ) : (∑ x, if P x then f x else 0) = Sat54.block P f
+'Sat54.mask_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.countOne {V : Type} [Fintype V] {P : V → Prop} (h : ∀ (x : V), P x → ∀ (y : V), P y → x = y) : Sat54.num P ≤ 1
+'Sat54.countOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.hits_le_deg {V : Type} [Fintype V] (G : SimpleGraph V) (P : V → Prop) (x : V) : Sat54.hits G P x ≤ Sat54.deg G x
+'Sat54.hits_le_deg' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.hits_le {V : Type} [Fintype V] (G : SimpleGraph V) (P : V → Prop) (x : V) : Sat54.hits G P x ≤ Sat54.num P
+'Sat54.hits_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.CompleteOn {V : Type} (G : SimpleGraph V) (P : V → Prop) : Prop
+'Sat54.CompleteOn' does not depend on any axioms
+Sat54.CompleteOn.row {V : Type} [Fintype V] {G : SimpleGraph V} {x : V} {P : V → Prop} (h : Sat54.CompleteOn G P)
+  (px : P x) : Sat54.hits G P x = Sat54.num P - 1
+'Sat54.CompleteOn.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.CompleteOn.total {V : Type} [Fintype V] {G : SimpleGraph V} {P : V → Prop} (h : Sat54.CompleteOn G P) :
+  Sat54.flow G P P = Sat54.num P * (Sat54.num P - 1)
+'Sat54.CompleteOn.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Lf {V : Type} [Fintype V] (G : SimpleGraph V) (x : V) : Prop
+'Sat54.Lf' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Solo {V : Type} [Fintype V] (G : SimpleGraph V) (x : V) : Prop
+'Sat54.Solo' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.extra {V : Type} [Fintype V] (G : SimpleGraph V) : ℕ
+'Sat54.extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Exposed {V : Type} [Fintype V] (G : SimpleGraph V) (x : V) : Prop
+'Sat54.Exposed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.UpperV.hi {V : Type} [Fintype V] {G : SimpleGraph V} {x : V} (b : Sat54.UpperV G x) : 3 ≤ Sat54.deg G x
+'Sat54.UpperV.hi' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.UpperV.bound {V : Type} [Fintype V] {G : SimpleGraph V} {x : V} (b : Sat54.UpperV G x) :
+  Sat54.deg G x ≤ 4 + Sat54.extra G
+'Sat54.UpperV.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Frame.classes {V : Type} [Fintype V] {G : SimpleGraph V} (h : Sat54.Frame G) (x : V) :
+  1 =
+    Sat54.flag (Sat54.Lf G) x + Sat54.flag (Sat54.Solo G) x + Sat54.flag (Sat54.Paired G) x +
+            Sat54.flag (Sat54.Corner G) x +
+          Sat54.flag (Sat54.Joined G) x +
+        Sat54.flag (Sat54.Bare G) x +
+      Sat54.flag (Sat54.UpperV G) x
+'Sat54.Frame.classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Frame.contribution {V : Type} [Fintype V] {G : SimpleGraph V} (h : Sat54.Frame G) (x : V) :
+  Sat54.deg G x + Sat54.flag (Sat54.Lf G) x =
+    2 + Sat54.flag (Sat54.Corner G) x + Sat54.flag (Sat54.Joined G) x + Sat54.flag (Sat54.Bare G) x +
+        2 * Sat54.flag (Sat54.UpperV G) x +
+      if Sat54.UpperV G x then Sat54.deg G x - 4 else 0
+'Sat54.Frame.contribution' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Frame.headcount {V : Type} [Fintype V] {G : SimpleGraph V} (h : Sat54.Frame G) :
+  Fintype.card V =
+    Sat54.num (Sat54.Lf G) + Sat54.num (Sat54.Solo G) + Sat54.num (Sat54.Paired G) + Sat54.num (Sat54.Corner G) +
+          Sat54.num (Sat54.Joined G) +
+        Sat54.num (Sat54.Bare G) +
+      Sat54.num (Sat54.UpperV G)
+'Sat54.Frame.headcount' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Frame.degree {V : Type} [Fintype V] {G : SimpleGraph V} (h : Sat54.Frame G) :
+  2 * Sat54.size G + Sat54.num (Sat54.Lf G) =
+    2 * Fintype.card V + Sat54.num (Sat54.Corner G) + Sat54.num (Sat54.Joined G) + Sat54.num (Sat54.Bare G) +
+        2 * Sat54.num (Sat54.UpperV G) +
+      Sat54.extra G
+'Sat54.Frame.degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Frame.nb_split {V : Type} [Fintype V] {G : SimpleGraph V} (h : Sat54.Frame G) (x : V) :
+  Sat54.deg G x =
+    Sat54.hits G (Sat54.Lf G) x + Sat54.hits G (Sat54.Solo G) x + Sat54.hits G (Sat54.Paired G) x +
+            Sat54.hits G (Sat54.Corner G) x +
+          Sat54.hits G (Sat54.Joined G) x +
+        Sat54.hits G (Sat54.Bare G) x +
+      Sat54.hits G (Sat54.UpperV G) x
+'Sat54.Frame.nb_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Frame.split {V : Type} [Fintype V] {G : SimpleGraph V} (h : Sat54.Frame G) (P : V → Prop) :
+  Sat54.block P (Sat54.deg G) =
+    Sat54.flow G P (Sat54.Lf G) + Sat54.flow G P (Sat54.Solo G) + Sat54.flow G P (Sat54.Paired G) +
+            Sat54.flow G P (Sat54.Corner G) +
+          Sat54.flow G P (Sat54.Joined G) +
+        Sat54.flow G P (Sat54.Bare G) +
+      Sat54.flow G P (Sat54.UpperV G)
+'Sat54.Frame.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.upper_block {V : Type} [Fintype V] (G : SimpleGraph V) :
+  Sat54.block (Sat54.UpperV G) (Sat54.deg G) = 4 * Sat54.num (Sat54.UpperV G) + Sat54.extra G
+'Sat54.upper_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.FiveIn {V : Type} (P : V → Prop) (a b c d e : V) : Prop
+'Sat54.FiveIn' does not depend on any axioms
+Sat54.FiveIn.count {V : Type} {a b c d e : V} {P : V → Prop} (k : Sat54.FiveIn P a b c d e) : {a, b, c, d, e}.card = 5
+'Sat54.FiveIn.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.FiveIn.all {V : Type} [Fintype V] {a b c d e : V} {P : V → Prop} (k : Sat54.FiveIn P a b c d e) :
+  {a, b, c, d, e} ⊆ Sat54.verts P
+'Sat54.FiveIn.all' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.FiveIn.bound {V : Type} [Fintype V] {a b c d e : V} {P : V → Prop} (k : Sat54.FiveIn P a b c d e) :
+  5 ≤ Sat54.num P
+'Sat54.FiveIn.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.FiveIn.covers {V : Type} [Fintype V] {x a b c d e : V} {P : V → Prop} (k : Sat54.FiveIn P a b c d e)
+  (n : Sat54.num P ≤ 5) (p : P x) : x = a ∨ x = b ∨ x = c ∨ x = d ∨ x = e
+'Sat54.FiveIn.covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Sealed {V : Type} (G : SimpleGraph V) (P : V → Prop) : Prop
+'Sat54.Sealed' does not depend on any axioms
+Sat54.Sealed.lifted {V : Type} [Fintype V] {G : SimpleGraph V} {x y a b : V} {P : V → Prop} (k : Sat54.Sealed G P)
+  (px : P x) (py : P y) (t : Sat54.Lift G x y a b) : P a ↔ P b
+'Sat54.Sealed.lifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Saturated.inside {V : Type} [Fintype V] {G : SimpleGraph V} {x y a b c d e f : V} {P : V → Prop}
+  (s : Sat54.Saturated G) (k : Sat54.Sealed G P) (px : P x) (py : P y)
+  (r : Sat54.Route (Sat54.Lift G x y) a b c d e f) : P a ∧ P b ∧ P c ∧ P d ∧ P e ∧ P f
+'Sat54.Saturated.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Saturated.fiveInside {V : Type} [Fintype V] {G : SimpleGraph V} {x y : V} {P Q : V → Prop} (s : Sat54.Saturated G)
+  (k : Sat54.Sealed G P) (px : P x) (py : P y) (m : Sat54.Missing G x y)
+  (cond : ∀ ⦃a b : V⦄, P a → P b → Sat54.Lift G x y a b → Q b) :
+  ∃ a b c d e,
+    Sat54.FiveIn Q a b c d e ∧ Sat54.Lift G x y a b ∧ Sat54.Lift G x y b c ∧ Sat54.Lift G x y c d ∧ Sat54.Lift G x y d e
+'Sat54.Saturated.fiveInside' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Saturated.big {V : Type} [Fintype V] {G : SimpleGraph V} {x y : V} {P : V → Prop} (s : Sat54.Saturated G)
+  (k : Sat54.Sealed G P) (px : P x) (py : P y) (m : Sat54.Missing G x y) : 5 ≤ Sat54.num P
+'Sat54.Saturated.big' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Saturated.deviation {V : Type} [Fintype V] {G : SimpleGraph V} {x y a b c d e f : V} (s : Sat54.Saturated G)
+  (r : Sat54.Route (Sat54.Lift G x y) a b c d e f) :
+  ¬Sat54.Step G a b ∨ ¬Sat54.Step G b c ∨ ¬Sat54.Step G c d ∨ ¬Sat54.Step G d e ∨ ¬Sat54.Step G e f
+'Sat54.Saturated.deviation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Tri.lock {V : Type} [Fintype V] {G : SimpleGraph V} {a b c w : V} (t : Sat54.Tri G a b c) (ca : Sat54.Corner G a)
+  (aw : G.Adj a w) (high : 3 ≤ Sat54.deg G w) : w = b ∨ w = c
+'Sat54.Tri.lock' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Frame.cornerRow {V : Type} [Fintype V] {G : SimpleGraph V} {a : V} (h : Sat54.Frame G) (ca : Sat54.Corner G a) :
+  Sat54.hits G (Sat54.Paired G) a = 1
+'Sat54.Frame.cornerRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Frame.triples {V : Type} [Fintype V] {G : SimpleGraph V} (h : Sat54.Frame G) (s : Finset V) :
+  (∀ x ∈ s, Sat54.Corner G x) → (∀ x ∈ s, ∀ (y : V), G.Adj x y → Sat54.Corner G y → y ∈ s) → ∃ q, s.card = 3 * q
+'Sat54.Frame.triples' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Frame.triangles {V : Type} [Fintype V] {G : SimpleGraph V} (h : Sat54.Frame G) :
+  ∃ q, Sat54.num (Sat54.Corner G) = 3 * q
+'Sat54.Frame.triangles' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Frame.pairRow {V : Type} [Fintype V] {G : SimpleGraph V} {x : V} (h : Sat54.Frame G) (px : Sat54.Paired G x) :
+  Sat54.hits G (Sat54.Paired G) x = 1
+'Sat54.Frame.pairRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Frame.pairEven {V : Type} [Fintype V] {G : SimpleGraph V} (h : Sat54.Frame G) : Sat54.num (Sat54.Paired G) % 2 = 0
+'Sat54.Frame.pairEven' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Frame.doubles {V : Type} [Fintype V] {G : SimpleGraph V} (h : Sat54.Frame G) :
+  Sat54.num (Sat54.Joined G) = 2 * Sat54.size (Sat54.part G (Sat54.Joined G))
+'Sat54.Frame.doubles' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Exposed.on_top {V : Type} [Fintype V] {G : SimpleGraph V} {x z : V} (px : Sat54.Exposed G x) (h : Sat54.Frame G)
+  (p : Sat54.Peak G z) : G.Adj x z ∧ Sat54.UpperV G z
+'Sat54.Exposed.on_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Exposed.unique {V : Type} [Fintype V] {G : SimpleGraph V} {x a b : V} (px : Sat54.Exposed G x) (h : Sat54.Frame G)
+  (p : Sat54.Peak G a) (q : Sat54.Peak G b) : a = b
+'Sat54.Exposed.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Frame.exposedBound {V : Type} [Fintype V] {G : SimpleGraph V} (h : Sat54.Frame G) :
+  Sat54.num (Sat54.Exposed G) ≤ 2
+'Sat54.Frame.exposedBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Frame.exposedFlow {V : Type} [Fintype V] {G : SimpleGraph V} :
+  Sat54.flow G (Sat54.UpperV G) (Sat54.Paired G) = Sat54.num (Sat54.Exposed G)
+'Sat54.Frame.exposedFlow' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Frame.leaves {V : Type} [Fintype V] {G : SimpleGraph V} (h : Sat54.Frame G) : Sat54.num (Sat54.Lf G) ≤ 1
+'Sat54.Frame.leaves' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Frame.incompatible {V : Type} [Fintype V] {G : SimpleGraph V} (h : Sat54.Frame G) :
+  Sat54.num (Sat54.Exposed G) = 0 ∨ Sat54.num (Sat54.Lf G) = 0
+'Sat54.Frame.incompatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Frame.special {V : Type} [Fintype V] {G : SimpleGraph V} (h : Sat54.Frame G)
+  (h₁ : 0 < Sat54.num (Sat54.Lf G) + Sat54.num (Sat54.Exposed G)) :
+  ∃ z, Sat54.Highest G z ∧ Sat54.UpperV G z ∧ ∀ (y : V), Sat54.Peak G y → y = z
+'Sat54.Frame.special' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Frame.specialBounds {V : Type} [Fintype V] {G : SimpleGraph V} (h : Sat54.Frame G)
+  (h₁ : 0 < Sat54.num (Sat54.Lf G) + Sat54.num (Sat54.Exposed G)) :
+  Sat54.num (Sat54.Corner G) = 0 ∧
+    (Sat54.num (Sat54.UpperV G) = 1 ∨ 1 ≤ Sat54.size (Sat54.part G (Sat54.UpperV G)) ∧ 1 ≤ Sat54.extra G)
+'Sat54.Frame.specialBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Solo.high {V : Type} [Fintype V] {G : SimpleGraph V} {x y : V} (s : Sat54.Solo G x) (h : Sat54.Frame G)
+  (xy : G.Adj x y) : 3 ≤ Sat54.deg G y
+'Sat54.Solo.high' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Solo.to {V : Type} [Fintype V] {G : SimpleGraph V} {x y : V} (s : Sat54.Solo G x) (h : Sat54.Frame G)
+  (xy : G.Adj x y) : Sat54.Bare G y ∨ Sat54.UpperV G y
+'Sat54.Solo.to' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Bare.to {V : Type} [Fintype V] {G : SimpleGraph V} {x y : V} (b : Sat54.Bare G x) (h : Sat54.Frame G)
+  (xy : G.Adj x y) : Sat54.Solo G y ∨ Sat54.Bare G y ∨ Sat54.UpperV G y
+'Sat54.Bare.to' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Frame.leafFlow {V : Type} [Fintype V] {G : SimpleGraph V} (h : Sat54.Frame G) :
+  Sat54.flow G (Sat54.UpperV G) (Sat54.Lf G) = Sat54.num (Sat54.Lf G)
+'Sat54.Frame.leafFlow' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Frame.joinedFlow {V : Type} [Fintype V] {G : SimpleGraph V} (h : Sat54.Frame G) :
+  Sat54.flow G (Sat54.UpperV G) (Sat54.Joined G) = Sat54.num (Sat54.Joined G)
+'Sat54.Frame.joinedFlow' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Frame.upperCount {V : Type} [Fintype V] {G : SimpleGraph V} (h : Sat54.Frame G) :
+  4 * Sat54.num (Sat54.UpperV G) + Sat54.extra G =
+    Sat54.num (Sat54.Lf G) + Sat54.flow G (Sat54.UpperV G) (Sat54.Solo G) + Sat54.num (Sat54.Exposed G) +
+          Sat54.num (Sat54.Joined G) +
+        Sat54.flow G (Sat54.Bare G) (Sat54.UpperV G) +
+      2 * Sat54.size (Sat54.part G (Sat54.UpperV G))
+'Sat54.Frame.upperCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Frame.soloCount {V : Type} [Fintype V] {G : SimpleGraph V} (h : Sat54.Frame G) :
+  2 * Sat54.num (Sat54.Solo G) =
+    Sat54.flow G (Sat54.UpperV G) (Sat54.Solo G) + Sat54.flow G (Sat54.Bare G) (Sat54.Solo G)
+'Sat54.Frame.soloCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Frame.bareCount {V : Type} [Fintype V] {G : SimpleGraph V} (h : Sat54.Frame G) :
+  3 * Sat54.num (Sat54.Bare G) =
+    Sat54.flow G (Sat54.Bare G) (Sat54.UpperV G) + 2 * Sat54.size (Sat54.part G (Sat54.Bare G)) +
+      Sat54.flow G (Sat54.Bare G) (Sat54.Solo G)
+'Sat54.Frame.bareCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Frame.pairCount {V : Type} [Fintype V] {G : SimpleGraph V} (h : Sat54.Frame G) :
+  Sat54.num (Sat54.Paired G) = Sat54.num (Sat54.Corner G) + Sat54.num (Sat54.Joined G) + Sat54.num (Sat54.Exposed G)
+'Sat54.Frame.pairCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Frame.oneUpper {V : Type} [Fintype V] {G : SimpleGraph V} (h : Sat54.Frame G)
+  (u : Sat54.num (Sat54.UpperV G) = 1) : Sat54.flow G (Sat54.Bare G) (Sat54.UpperV G) = Sat54.num (Sat54.Bare G)
+'Sat54.Frame.oneUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Frame.bareUp {V : Type} [Fintype V] {G : SimpleGraph V} (h : Sat54.Frame G) (u : 0 < Sat54.num (Sat54.UpperV G)) :
+  Sat54.num (Sat54.Bare G) ≤ Sat54.flow G (Sat54.Bare G) (Sat54.UpperV G)
+'Sat54.Frame.bareUp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Competes (n e : ℕ) : Prop
+'Sat54.Competes' does not depend on any axioms
+Sat54.competes_cases {n e : ℕ} (small : Sat54.Competes n e) (bound : 5 * n ≤ 4 * e + 3) :
+  4 * e = 5 * n ∧ (n % 12 = 4 ∨ n % 12 = 8) ∨ 4 * e = 5 * n + 4 ∧ n % 12 = 8
+'Sat54.competes_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.small_order {n e : ℕ} (small : Sat54.Competes n e) : 8 ≤ n
+'Sat54.small_order' depends on axioms: [propext, Quot.sound]
+Sat54.pure_count {n e q r a : ℕ} (small : Sat54.Competes n e) (order : n = 6 * q + r + a)
+  (degree : 2 * e = 2 * n + 3 * q + r) (pairs : 3 * q % 2 = 0)
+  (clique : r = 0 ∧ a = 0 ∨ r = 1 ∧ 2 * a = 3 ∨ r = 2 ∧ 2 * a = 4 ∨ r = 3 ∧ 2 * a = 3 ∨ r = 4 ∧ a = 0) : r = 2 ∧ a = 2
+'Sat54.pure_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Census (n e q k X j y g f L z l : ℕ) : Prop
+'Sat54.Census' does not depend on any axioms
+Sat54.Census.range {n e q k X j y g f L z l : ℕ} (h : Sat54.Census n e q k X j y g f L z l) (s : Sat54.Competes n e) :
+  4 * e = 5 * n ∧ (n % 12 = 4 ∨ n % 12 = 8) ∨ 4 * e = 5 * n + 4 ∧ n % 12 = 8
+'Sat54.Census.range' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Census.balance {n e q k X j y g f L z l : ℕ} (h : Sat54.Census n e q k X j y g f L z l) :
+  16 * n + 4 * (X + f + g + L) = 6 * q + 12 * e + 2 * z + 8 * l
+'Sat54.Census.balance' depends on axioms: [propext, Quot.sound]
+Sat54.Census.exceptional {n e q k X j y g f L z l : ℕ} (h : Sat54.Census n e q k X j y g f L z l)
+  (s : Sat54.Competes n e) (he : 0 < l + z) : n = 8 ∧ q = 0
+'Sat54.Census.exceptional' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Census.ordinary {n e q k X j y g f L z l : ℕ} (h : Sat54.Census n e q k X j y g f L z l) (s : Sat54.Competes n e)
+  (hl : l = 0) (hz : z = 0) : n = 6 * q + 8 ∧ 4 * e = 5 * n + 4 ∧ 2 * j + y + 2 * k + X = 6 ∧ X + f + g + L = 1
+'Sat54.Census.ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Census.ports {n e q k X j y g f L z l : ℕ} (h : Sat54.Census n e q k X j y g f L z l) (s : Sat54.Competes n e)
+  (hl : l = 0) (hz : z = 0) (hj : 1 ≤ j) :
+  k = 2 ∧ X = 0 ∧ j = 1 ∧ y = 0 ∧ f = 1 ∨
+    k = 1 ∧ X = 0 ∧ j = 1 ∧ y = 2 ∧ g = 1 ∧ L = 0 ∨ k = 1 ∧ X = 1 ∧ j = 1 ∧ y = 1 ∧ g = 0 ∧ L = 0
+'Sat54.Census.ports' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Census.at_peak {n e q k X j y g f L z l : ℕ} (h : Sat54.Census n e q k X j y g f L z l) (s : Sat54.Competes n e)
+  (hp : 0 < z) : n = 8 ∧ q = 0 ∧ z = 2 ∧ l = 0 ∧ (k = 1 ∧ X ≥ 1 ∧ 2 ≤ 2 * j + y ∨ k = 2 ∧ j = 0 ∧ y = 1)
+'Sat54.Census.at_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Census.closed {n e q k X j y g f L z l : ℕ} (h : Sat54.Census n e q k X j y g f L z l) (s : Sat54.Competes n e)
+  (hj : j = 0) (hz : z = 0) : n = 6 * q + 8 ∧ 2 * e ≤ 15 * q + 22 ∧ (k + y ≤ 4 ∨ k = 1 ∧ y = 4 ∧ g ≤ 2)
+'Sat54.Census.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.excessLinks {V : Type} [Fintype V] (G : SimpleGraph V) : ℕ
+'Sat54.excessLinks' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Frame.links {V : Type} [Fintype V] {G : SimpleGraph V} (h : Sat54.Frame G) (up : 0 < Sat54.num (Sat54.UpperV G)) :
+  Sat54.flow G (Sat54.Bare G) (Sat54.UpperV G) = Sat54.num (Sat54.Bare G) + Sat54.excessLinks G
+'Sat54.Frame.links' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Frame.master {V : Type} [Fintype V] {G : SimpleGraph V} (h : Sat54.Frame G)
+  (up : 0 < Sat54.num (Sat54.UpperV G)) :
+  8 * Sat54.size G + Sat54.num (Sat54.Exposed G) + 5 * Sat54.num (Sat54.Lf G) =
+    10 * Fintype.card V + 2 * Sat54.num (Sat54.UpperV G) + 3 * Sat54.extra G +
+              2 * Sat54.size (Sat54.part G (Sat54.UpperV G)) +
+            Sat54.num (Sat54.Joined G) +
+          Sat54.num (Sat54.Bare G) +
+        2 * Sat54.excessLinks G +
+      2 * Sat54.size (Sat54.part G (Sat54.Bare G))
+'Sat54.Frame.master' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.part_enough {V : Type} [Fintype V] {P : V → Prop} (G : SimpleGraph V) (p : 0 < Sat54.size (Sat54.part G P)) :
+  2 ≤ Sat54.num P
+'Sat54.part_enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Frame.census {V : Type} [Fintype V] {G : SimpleGraph V} (h : Sat54.Frame G) (up : 0 < Sat54.num (Sat54.UpperV G))
+  {q : ℕ} (tr : Sat54.num (Sat54.Corner G) = 3 * q) :
+  Sat54.Census (Fintype.card V) (Sat54.size G) q (Sat54.num (Sat54.UpperV G)) (Sat54.extra G)
+    (Sat54.size (Sat54.part G (Sat54.Joined G))) (Sat54.num (Sat54.Bare G)) (Sat54.size (Sat54.part G (Sat54.Bare G)))
+    (Sat54.size (Sat54.part G (Sat54.UpperV G))) (Sat54.excessLinks G) (Sat54.num (Sat54.Exposed G))
+    (Sat54.num (Sat54.Lf G))
+'Sat54.Frame.census' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Frame.lowOnly {V : Type} [Fintype V] {G : SimpleGraph V} (h : Sat54.Frame G)
+  (up : Sat54.num (Sat54.UpperV G) = 0) :
+  Sat54.num (Sat54.Lf G) = 0 ∧
+    Sat54.num (Sat54.Exposed G) = 0 ∧
+      Sat54.num (Sat54.Joined G) = 0 ∧
+        Sat54.extra G = 0 ∧
+          Sat54.flow G (Sat54.Bare G) (Sat54.UpperV G) = 0 ∧ Sat54.flow G (Sat54.UpperV G) (Sat54.Solo G) = 0
+'Sat54.Frame.lowOnly' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Frame.bareComplete {V : Type} [Fintype V] {G : SimpleGraph V} (h : Sat54.Frame G)
+  (up : Sat54.num (Sat54.UpperV G) = 0) : Sat54.CompleteOn G (Sat54.Bare G)
+'Sat54.Frame.bareComplete' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Frame.smallClique {V : Type} [Fintype V] {G : SimpleGraph V} (h : Sat54.Frame G)
+  (up : Sat54.num (Sat54.UpperV G) = 0) : Sat54.num (Sat54.Bare G) ≤ 4
+'Sat54.Frame.smallClique' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Frame.onlyCubic {V : Type} [Fintype V] {G : SimpleGraph V} (h : Sat54.Frame G)
+  (up : Sat54.num (Sat54.UpperV G) = 0) (s : Sat54.Competes (Fintype.card V) (Sat54.size G)) :
+  Sat54.num (Sat54.Bare G) = 2 ∧ Sat54.num (Sat54.Solo G) = 2
+'Sat54.Frame.onlyCubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Core {V : Type} [Fintype V] (G : SimpleGraph V) (x : V) : Prop
+'Sat54.Core' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Rest {V : Type} [Fintype V] (G : SimpleGraph V) (x : V) : Prop
+'Sat54.Rest' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Core.hi {V : Type} [Fintype V] {G : SimpleGraph V} {x : V} (cx : Sat54.Core G x) : 3 ≤ Sat54.deg G x
+'Sat54.Core.hi' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Core.rest {V : Type} [Fintype V] {G : SimpleGraph V} {x : V} (cx : Sat54.Core G x) : Sat54.Rest G x
+'Sat54.Core.rest' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.count_or {V : Type} [Fintype V] {P Q : V → Prop} (d : ∀ (x : V), P x → ¬Q x) :
+  (Sat54.num fun x => P x ∨ Q x) = Sat54.num P + Sat54.num Q
+'Sat54.count_or' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.numCore {V : Type} [Fintype V] (G : SimpleGraph V) :
+  Sat54.num (Sat54.Core G) = Sat54.num (Sat54.Bare G) + Sat54.num (Sat54.UpperV G)
+'Sat54.numCore' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.numRest {V : Type} [Fintype V] (G : SimpleGraph V) :
+  Sat54.num (Sat54.Rest G) = Sat54.num (Sat54.Lf G) + (Sat54.num (Sat54.Solo G) + Sat54.num (Sat54.Core G))
+'Sat54.numRest' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Rest.low {V : Type} [Fintype V] {G : SimpleGraph V} {x : V} (r : Sat54.Rest G x) (n : ¬Sat54.Core G x) :
+  Sat54.deg G x ≤ 2 ∧ ¬Sat54.Paired G x
+'Sat54.Rest.low' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Frame.restSealed {V : Type} [Fintype V] {G : SimpleGraph V} (h : Sat54.Frame G)
+  (j : Sat54.num (Sat54.Joined G) = 0) (z : Sat54.num (Sat54.Exposed G) = 0) : Sat54.Sealed G (Sat54.Rest G)
+'Sat54.Frame.restSealed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Frame.afterCore {V : Type} [Fintype V] {G : SimpleGraph V} {x y a b : V} (h : Sat54.Frame G) (cx : Sat54.Core G x)
+  (cy : Sat54.Core G y) (ra : Sat54.Rest G a) (rb : Sat54.Rest G b) (ab : Sat54.Lift G x y a b) : Sat54.Core G b
+'Sat54.Frame.afterCore' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Frame.coreComplete {V : Type} [Fintype V] {G : SimpleGraph V} (h : Sat54.Frame G)
+  (j : Sat54.num (Sat54.Joined G) = 0) (z : Sat54.num (Sat54.Exposed G) = 0) (small : Sat54.num (Sat54.Core G) ≤ 4) :
+  Sat54.CompleteOn G (Sat54.Core G)
+'Sat54.Frame.coreComplete' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Frame.noPure {V : Type} [Fintype V] {G : SimpleGraph V} (h : Sat54.Frame G) (up : Sat54.num (Sat54.UpperV G) = 0)
+  (s : Sat54.Competes (Fintype.card V) (Sat54.size G)) : False
+'Sat54.Frame.noPure' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Pocket {V : Type} [Fintype V] (G : SimpleGraph V) (a : V) : Prop
+'Sat54.Pocket' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.numPocket {V : Type} [Fintype V] (G : SimpleGraph V) :
+  Sat54.num (Sat54.Pocket G) = Sat54.num (Sat54.Solo G) + Sat54.num (Sat54.Bare G)
+'Sat54.numPocket' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Pocket.neighbors {V : Type} [Fintype V] {G : SimpleGraph V} {a b : V} (p : Sat54.Pocket G a) (h : Sat54.Frame G)
+  (e : G.Adj a b) : Sat54.Pocket G b ∨ Sat54.UpperV G b
+'Sat54.Pocket.neighbors' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Pocket.small {V : Type} [Fintype V] {G : SimpleGraph V} {a : V} (p : Sat54.Pocket G a) : Sat54.deg G a ≤ 3
+'Sat54.Pocket.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Plug {V : Type} [Fintype V] (G : SimpleGraph V) (x y : V) : Prop
+'Sat54.Plug' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Plug.greatest {V : Type} [Fintype V] {G : SimpleGraph V} {x y u : V} (k : Sat54.Plug G x y)
+  (d : Sat54.UpperV G u) : Sat54.Highest G u
+'Sat54.Plug.greatest' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Plug.short {V : Type} [Fintype V] {G : SimpleGraph V} {x y v : V} (k : Sat54.Plug G x y)
+  (low : ¬Sat54.UpperV G v) : Sat54.raised G x y v ≤ 3
+'Sat54.Plug.short' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Plug.before {V : Type} [Fintype V] {G : SimpleGraph V} {x y a b : V} (k : Sat54.Plug G x y)
+  (s : Sat54.Lift G x y a b) : ¬Sat54.UpperV G a
+'Sat54.Plug.before' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Plug.backward {V : Type} [Fintype V] {G : SimpleGraph V} {x y a b : V} (k : Sat54.Plug G x y)
+  (s : Sat54.Lift G x y a b) (pb : Sat54.Pocket G b) : Sat54.Pocket G a
+'Sat54.Plug.backward' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Plug.forward {V : Type} [Fintype V] {G : SimpleGraph V} {x y a b c : V} (k : Sat54.Plug G x y)
+  (s : Sat54.Lift G x y a b) (t : Sat54.Lift G x y b c) (pa : Sat54.Pocket G a) : Sat54.Pocket G b
+'Sat54.Plug.forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Plug.old {V : Type} [Fintype V] {G : SimpleGraph V} {x y a b : V} (k : Sat54.Plug G x y)
+  (s : Sat54.Lift G x y a b) (n : ¬Sat54.Pocket G a) : Sat54.Step G a b
+'Sat54.Plug.old' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Plug.large {V : Type} [Fintype V] {G : SimpleGraph V} {x y : V} (k : Sat54.Plug G x y) :
+  5 ≤ Sat54.num (Sat54.Pocket G)
+'Sat54.Plug.large' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Frame.twinUpper {V : Type} [Fintype V] {G : SimpleGraph V} (h : Sat54.Frame G)
+  (up : Sat54.num (Sat54.UpperV G) = 2) (x₀ : Sat54.extra G = 0) (f₀ : Sat54.size (Sat54.part G (Sat54.UpperV G)) = 1)
+  (j : 0 < Sat54.num (Sat54.Joined G)) : False
+'Sat54.Frame.twinUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Frame.twoBare {V : Type} [Fintype V] {G : SimpleGraph V} (h : Sat54.Frame G) (up : Sat54.num (Sat54.UpperV G) = 1)
+  (x₀ : Sat54.extra G = 0) (j : Sat54.num (Sat54.Joined G) = 2) (y₀ : Sat54.num (Sat54.Bare G) = 2)
+  (g : Sat54.size (Sat54.part G (Sat54.Bare G)) = 1) : False
+'Sat54.Frame.twoBare' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Frame.oneBare {V : Type} [Fintype V] {G : SimpleGraph V} (h : Sat54.Frame G) (up : Sat54.num (Sat54.UpperV G) = 1)
+  (x₀ : Sat54.extra G = 1) (j : Sat54.num (Sat54.Joined G) = 2) (y₀ : Sat54.num (Sat54.Bare G) = 1)
+  (g : Sat54.size (Sat54.part G (Sat54.Bare G)) = 0) (le : Sat54.num (Sat54.Lf G) = 0)
+  (z : Sat54.num (Sat54.Exposed G) = 0) : False
+'Sat54.Frame.oneBare' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Frame.noJoined {V : Type} [Fintype V] {G : SimpleGraph V} (h : Sat54.Frame G)
+  (s : Sat54.Competes (Fintype.card V) (Sat54.size G)) (up : 0 < Sat54.num (Sat54.UpperV G))
+  (j : 0 < Sat54.num (Sat54.Joined G)) (z : Sat54.num (Sat54.Exposed G) = 0) : False
+'Sat54.Frame.noJoined' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Exposed.missing {V : Type} [Fintype V] {G : SimpleGraph V} {x v : V} (p : Sat54.Exposed G x)
+  (cv : Sat54.Cub G v) : Sat54.Missing G x v
+'Sat54.Exposed.missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Spike {V : Type} [Fintype V] (G : SimpleGraph V) (x v : V) : Prop
+'Sat54.Spike' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Spike.big {V : Type} [Fintype V] {G : SimpleGraph V} {x a v : V} (t : Sat54.Spike G x v) (u : Sat54.UpperV G a) :
+  5 ≤ Sat54.deg G a
+'Sat54.Spike.big' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Spike.small {V : Type} [Fintype V] {G : SimpleGraph V} {x a v : V} (t : Sat54.Spike G x v) (n : ¬Sat54.UpperV G a)
+  (av : a ≠ v) : Sat54.raised G x v a ≤ 3
+'Sat54.Spike.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Spike.noOut {V : Type} [Fintype V] {G : SimpleGraph V} {x a b v : V} (t : Sat54.Spike G x v)
+  (va : Sat54.Lift G x v v a) (ab : Sat54.Lift G x v a b) : False
+'Sat54.Spike.noOut' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Spike.before {V : Type} [Fintype V] {G : SimpleGraph V} {x a v : V} (t : Sat54.Spike G x v)
+  (ax : Sat54.Lift G x v a x) : G.Adj a x ∧ Sat54.deg G a = 2
+'Sat54.Spike.before' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Spike.original {V : Type} [Fintype V] {G : SimpleGraph V} {x a b v : V} (t : Sat54.Spike G x v)
+  (ab : Sat54.Lift G x v a b) : Sat54.Step G a b ∨ a = x ∧ b = v
+'Sat54.Spike.original' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Spike.left {V : Type} [Fintype V] {G : SimpleGraph V} {x a b c d v : V} (t : Sat54.Spike G x v)
+  (ab : Sat54.Lift G x v a b) (bc : Sat54.Lift G x v b c) (cd : Sat54.Lift G x v c d) : Sat54.Step G a b
+'Sat54.Spike.left' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Spike.right {V : Type} [Fintype V] {G : SimpleGraph V} {x a b c d v : V} (t : Sat54.Spike G x v)
+  (ab : Sat54.Lift G x v a b) (bc : Sat54.Lift G x v b c) (cd : Sat54.Lift G x v c d) : Sat54.Step G c d
+'Sat54.Spike.right' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Spike.impossible {V : Type} [Fintype V] {G : SimpleGraph V} {x v : V} (t : Sat54.Spike G x v) : False
+'Sat54.Spike.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Frame.twoLarge {V : Type} [Fintype V] {G : SimpleGraph V} {x : V} (h : Sat54.Frame G)
+  (up : Sat54.num (Sat54.UpperV G) = 2) (joined : Sat54.num (Sat54.Joined G) = 0) (bare : Sat54.num (Sat54.Bare G) = 1)
+  (corn : Sat54.num (Sat54.Corner G) = 0) (pairs : Sat54.num (Sat54.Paired G) = 2) (p : Sat54.Exposed G x) : False
+'Sat54.Frame.twoLarge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Frame.noExposed {V : Type} [Fintype V] {G : SimpleGraph V} (h : Sat54.Frame G)
+  (s : Sat54.Competes (Fintype.card V) (Sat54.size G)) (up : 0 < Sat54.num (Sat54.UpperV G))
+  (z : 0 < Sat54.num (Sat54.Exposed G)) : False
+'Sat54.Frame.noExposed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.flow_or {V : Type} [Fintype V] {P Q : V → Prop} (G : SimpleGraph V) (R : V → Prop) (dj : ∀ (x : V), P x → ¬Q x) :
+  Sat54.flow G (fun x => P x ∨ Q x) R = Sat54.flow G P R + Sat54.flow G Q R
+'Sat54.flow_or' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.coreFlow {V : Type} [Fintype V] (G : SimpleGraph V) :
+  Sat54.flow G (Sat54.Core G) (Sat54.Core G) =
+    2 * Sat54.size (Sat54.part G (Sat54.Bare G)) + 2 * Sat54.flow G (Sat54.Bare G) (Sat54.UpperV G) +
+      2 * Sat54.size (Sat54.part G (Sat54.UpperV G))
+'Sat54.coreFlow' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Frame.edgeSplit {V : Type} [Fintype V] {G : SimpleGraph V} (h : Sat54.Frame G) {q : ℕ}
+  (tr : Sat54.num (Sat54.Corner G) = 3 * q) (j : Sat54.num (Sat54.Joined G) = 0) (z : Sat54.num (Sat54.Exposed G) = 0) :
+  2 * Sat54.size G =
+    15 * q + Sat54.flow G (Sat54.Core G) (Sat54.Core G) + 2 * Sat54.num (Sat54.Lf G) + 4 * Sat54.num (Sat54.Solo G)
+'Sat54.Frame.edgeSplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Frame.noSmall {V : Type} [Fintype V] {G : SimpleGraph V} (h : Sat54.Frame G) {q : ℕ}
+  (tr : Sat54.num (Sat54.Corner G) = 3 * q) (j : Sat54.num (Sat54.Joined G) = 0) (z : Sat54.num (Sat54.Exposed G) = 0)
+  (n : Fintype.card V = 6 * q + 8) (e : 2 * Sat54.size G ≤ 15 * q + 22) (m : Sat54.num (Sat54.Core G) ≤ 4) : False
+'Sat54.Frame.noSmall' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.edgeFlag {V : Type} (G : SimpleGraph V) (x y : V) : ℕ
+'Sat54.edgeFlag' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.flipFlag {V : Type} (G : SimpleGraph V) (x y : V) : Sat54.edgeFlag G x y = Sat54.edgeFlag G y x
+'Sat54.flipFlag' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.fourEdges {V : Type} [Fintype V] {a b c d : V} {P : V → Prop} (s : Sat54.verts P = {a, b, c, d}) (ab : a ≠ b)
+  (ac : a ≠ c) (ad : a ≠ d) (bc : b ≠ c) (bd : b ≠ d) (cd : c ≠ d) (G : SimpleGraph V) :
+  Sat54.size (Sat54.part G P) =
+    Sat54.edgeFlag G a b + Sat54.edgeFlag G c d + (Sat54.edgeFlag G a c + Sat54.edgeFlag G b d) +
+      (Sat54.edgeFlag G a d + Sat54.edgeFlag G b c)
+'Sat54.fourEdges' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.missingFlag {V : Type} {G : SimpleGraph V} {a b c d : V} (ab : a ≠ b) (cd : c ≠ d)
+  (k : Sat54.edgeFlag G a b + Sat54.edgeFlag G c d = 0) : Sat54.Missing G a b ∧ Sat54.Missing G c d
+'Sat54.missingFlag' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.fourMatch {V : Type} [Fintype V] {G : SimpleGraph V} {P : V → Prop} (p : Sat54.num P = 4)
+  (g : Sat54.size (Sat54.part G P) ≤ 2) :
+  ∃ a b c d, P a ∧ P b ∧ P c ∧ P d ∧ Sat54.Missing G a b ∧ Sat54.Missing G c d ∧ a ≠ c ∧ a ≠ d ∧ b ≠ c ∧ b ≠ d
+'Sat54.fourMatch' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.FiveIn.lowPair {V : Type} [Fintype V] {a b c d e u v : V} {P : V → Prop} (p : Sat54.FiveIn P a b c d e)
+  (lim : Sat54.num P ≤ 5) (pu : P u) (pv : P v) (uv : u ≠ v) {D : V → ℕ} (ab : D a ≤ D b) (bc : D b ≤ D c)
+  (cd : D c ≤ D d) (de : D d ≤ D e) (du : D u ≤ 3) (dv : D v ≤ 3) (thin : ∀ (w : V), P w → D w ≤ 3 → w = u ∨ w = v) :
+  a = u ∧ b = v ∨ a = v ∧ b = u
+'Sat54.FiveIn.lowPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Frame.noFive {V : Type} [Fintype V] {G : SimpleGraph V} (h : Sat54.Frame G) (j : Sat54.num (Sat54.Joined G) = 0)
+  (z : Sat54.num (Sat54.Exposed G) = 0) (up : Sat54.num (Sat54.UpperV G) = 1) (y₀ : Sat54.num (Sat54.Bare G) = 4)
+  (g : Sat54.size (Sat54.part G (Sat54.Bare G)) ≤ 2) : False
+'Sat54.Frame.noFive' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Frame.noClosed {V : Type} [Fintype V] {G : SimpleGraph V} (h : Sat54.Frame G)
+  (s : Sat54.Competes (Fintype.card V) (Sat54.size G)) (up : 0 < Sat54.num (Sat54.UpperV G))
+  (j : Sat54.num (Sat54.Joined G) = 0) (z : Sat54.num (Sat54.Exposed G) = 0) : False
+'Sat54.Frame.noClosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.no_competes {V : Type} [Fintype V] {G : SimpleGraph V} (s : Sat54.Saturated G)
+  (p : Sat54.Competes (Fintype.card V) (Sat54.size G)) : False
+'Sat54.no_competes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.lower4 (m : ℕ) (hm : 1 ≤ m) : Sat54.Lower (12 * m + 4) (15 * m + 6)
+'Sat54.lower4' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.lower8 (m : ℕ) : Sat54.Lower (12 * m + 8) (15 * m + 12)
+'Sat54.lower8' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Seek {V : Type} (R : V → V → Prop) : Prop
+'Sat54.Seek' does not depend on any axioms
+Sat54.seek_iff {V : Type} (R : V → V → Prop) : Sat54.Seek R ↔ Sat54.HasSix R
+'Sat54.seek_iff' does not depend on any axioms
+Sat54.Block (n : ℕ) : Type
+'Sat54.Block' does not depend on any axioms
+Sat54.Block.A {n : ℕ} (B : Sat54.Block n) (x y : Fin n) : Prop
+'Sat54.Block.A' depends on axioms: [propext]
+Sat54.Block.graph {n : ℕ} (B : Sat54.Block n) : SimpleGraph (Fin n)
+'Sat54.Block.graph' depends on axioms: [propext, Quot.sound]
+Sat54.Block.Sound {n : ℕ} (B : Sat54.Block n) : Prop
+'Sat54.Block.Sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Block.adj {n : ℕ} (B : Sat54.Block n) (ok : B.Sound) (x y : Fin n) : B.graph.Adj x y ↔ B.A x y
+'Sat54.Block.adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Block.degree {n : ℕ} (B : Sat54.Block n) (ok : B.Sound) (x : Fin n) : Sat54.deg B.graph x = B.label x
+'Sat54.Block.degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Block.size_ok {n : ℕ} (B : Sat54.Block n) (ok : B.Sound) (m : ℕ) (s : ∑ v, B.label v = 2 * m) :
+  Sat54.size B.graph = m
+'Sat54.Block.size_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Block.up {n : ℕ} (B : Sat54.Block n) (x y a : Fin n) : ℕ
+'Sat54.Block.up' does not depend on any axioms
+Sat54.Block.base {n : ℕ} (B : Sat54.Block n) (a b : Fin n) : Prop
+'Sat54.Block.base' depends on axioms: [propext]
+Sat54.Block.both {n : ℕ} (B : Sat54.Block n) (x y a b : Fin n) : Prop
+'Sat54.Block.both' depends on axioms: [propext]
+Sat54.Block.one {n : ℕ} (B : Sat54.Block n) (x a b : Fin n) : Prop
+'Sat54.Block.one' depends on axioms: [propext]
+Sat54.Block.base_eq {n : ℕ} (B : Sat54.Block n) (ok : B.Sound) : Sat54.Step B.graph = B.base
+'Sat54.Block.base_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Block.both_eq {n : ℕ} (B : Sat54.Block n) (ok : B.Sound) (x y : Fin n) : Sat54.Lift B.graph x y = B.both x y
+'Sat54.Block.both_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Block.one_eq {n : ℕ} (B : Sat54.Block n) (ok : B.Sound) (x : Fin n) : Sat54.Boost B.graph x = B.one x
+'Sat54.Block.one_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Block.SatTest {n : ℕ} (B : Sat54.Block n) : Prop
+'Sat54.Block.SatTest' depends on axioms: [propext]
+Sat54.Block.saturated {n : ℕ} (B : Sat54.Block n) (ok : B.Sound) (sat : B.SatTest) : Sat54.Saturated B.graph
+'Sat54.Block.saturated' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Block.TipTest {n : ℕ} (B : Sat54.Block n) (x : Fin n) : Prop
+'Sat54.Block.TipTest' depends on axioms: [propext]
+Sat54.Block.tip {n : ℕ} (B : Sat54.Block n) (ok : B.Sound) (x : Fin n) (t : B.TipTest x) : Sat54.Tip B.graph x
+'Sat54.Block.tip' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Block.old {n : ℕ} (B : Sat54.Block n) (ok : B.Sound) (x : Fin n) (t : Sat54.Seek (B.one x)) :
+  Sat54.HasSix (Sat54.Boost B.graph x)
+'Sat54.Block.old' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.deg_inl {V W : Type} [Fintype V] [Fintype W] (G : SimpleGraph V) (H : SimpleGraph W) (v : V) :
+  Sat54.deg (G ⊕g H) (Sum.inl v) = Sat54.deg G v
+'Sat54.deg_inl' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.deg_inr {V W : Type} [Fintype V] [Fintype W] (G : SimpleGraph V) (H : SimpleGraph W) (v : W) :
+  Sat54.deg (G ⊕g H) (Sum.inr v) = Sat54.deg H v
+'Sat54.deg_inr' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.left_copy {V W : Type} [Fintype V] [Fintype W] (G : SimpleGraph V) (H : SimpleGraph W) :
+  Sat54.Copy G (G ⊕g H) Sum.inl
+'Sat54.left_copy' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.right_copy {V W : Type} [Fintype V] [Fintype W] (G : SimpleGraph V) (H : SimpleGraph W) :
+  Sat54.Copy H (G ⊕g H) Sum.inr
+'Sat54.right_copy' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.size_sum {V W : Type} [Fintype V] [Fintype W] (G : SimpleGraph V) (H : SimpleGraph W) :
+  Sat54.size (G ⊕g H) = Sat54.size G + Sat54.size H
+'Sat54.size_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.free_sum {V W : Type} [Fintype V] [Fintype W] {G : SimpleGraph V} {H : SimpleGraph W}
+  (g : ¬Sat54.HasSix (Sat54.Step G)) (h : ¬Sat54.HasSix (Sat54.Step H)) : ¬Sat54.HasSix (Sat54.Step (G ⊕g H))
+'Sat54.free_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.cross_sum {V W : Type} [Fintype V] [Fintype W] {G : SimpleGraph V} {H : SimpleGraph W} (g : Sat54.Brick G)
+  (h : Sat54.Ready H) (x : V) (y : W) : Sat54.HasSix (Sat54.Lift (G ⊕g H) (Sum.inl x) (Sum.inr y))
+'Sat54.cross_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.sum_ready {V W : Type} [Fintype V] [Fintype W] {G : SimpleGraph V} {H : SimpleGraph W} (g : Sat54.Brick G)
+  (h : Sat54.Ready H) : Sat54.Ready (G ⊕g H)
+'Sat54.sum_ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Buildable (n e : ℕ) : Prop
+'Sat54.Buildable' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.Buildable.upper {n e : ℕ} (h : Sat54.Buildable n e) : Sat54.Upper n e
+'Sat54.Buildable.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.attach {n e : ℕ} {F : SimpleGraph (Fin 12)} (ok : Sat54.Brick F) (es : Sat54.size F = 15)
+  (base : Sat54.Buildable n e) : Sat54.Buildable (12 + n) (15 + e)
+'Sat54.attach' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.repeat_attach {n e : ℕ} {F : SimpleGraph (Fin 12)} (ok : Sat54.Brick F) (es : Sat54.size F = 15)
+  (base : Sat54.Buildable n e) (m : ℕ) : Sat54.Buildable (12 * m + n) (15 * m + e)
+'Sat54.repeat_attach' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.K : Sat54.Block 4
+'Sat54.K' depends on axioms: [propext]
+Sat54.J : Sat54.Block 8
+'Sat54.J' depends on axioms: [propext]
+Sat54.F : Sat54.Block 12
+'Sat54.F' depends on axioms: [propext]
+Sat54.K_sound : Sat54.K.Sound
+'Sat54.K_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.J_sound : Sat54.J.Sound
+'Sat54.J_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.F_sound : Sat54.F.Sound
+'Sat54.F_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.K_size : Sat54.size Sat54.K.graph = 6
+'Sat54.K_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.J_size : Sat54.size Sat54.J.graph = 12
+'Sat54.J_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.F_size : Sat54.size Sat54.F.graph = 15
+'Sat54.F_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.K_sat : Sat54.Saturated Sat54.K.graph
+'Sat54.K_sat' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.J_sat : Sat54.Saturated Sat54.J.graph
+'Sat54.J_sat' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.F_sat : Sat54.Saturated Sat54.F.graph
+'Sat54.F_sat' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.K_ready : Sat54.Ready Sat54.K.graph
+'Sat54.K_ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.J_ready : Sat54.Ready Sat54.J.graph
+'Sat54.J_ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.F_brick : Sat54.Brick Sat54.F.graph
+'Sat54.F_brick' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.upper4 (m : ℕ) : Sat54.Upper (12 * m + 4) (15 * m + 6)
+'Sat54.upper4' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.upper8 (m : ℕ) : Sat54.Upper (12 * m + 8) (15 * m + 12)
+'Sat54.upper8' depends on axioms: [propext, Classical.choice, Quot.sound]
+Original54.Increasing {V : Type} [Fintype V] (G : SimpleGraph V) : Prop
+'Original54.Increasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+Original54.admissible {V : Type} [Fintype V] (G : SimpleGraph V) : Prop
+'Original54.admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Original54.counts (n : ℕ) : Set ℕ
+'Original54.counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Original54.question : Prop
+'Original54.question' depends on axioms: [propext, Classical.choice, Quot.sound]
+Original54.six {V : Type} {p : List V} (h : p.length = 6) : ∃ a b c d e f, p = [a, b, c, d, e, f]
+'Original54.six' depends on axioms: [propext, Classical.choice, Quot.sound]
+Original54.row {V : Type} [Fintype V] (G : SimpleGraph V) (a b c d e f : V) :
+  [a, b, c, d, e, f].Nodup ∧
+      List.IsChain G.Adj [a, b, c, d, e, f] ∧ List.IsChain (fun x y => G.degree x ≤ G.degree y) [a, b, c, d, e, f] ↔
+    Sat54.Route (Sat54.Step G) a b c d e f
+'Original54.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+Original54.same_path {V : Type} [Fintype V] (G : SimpleGraph V) : Original54.Increasing G ↔ Sat54.HasSix (Sat54.Step G)
+'Original54.same_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+Original54.same_graph {V : Type} [Fintype V] (G : SimpleGraph V) : Original54.admissible G ↔ Sat54.Saturated G
+'Original54.same_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+Original54.same_minimum (n m : ℕ) : IsLeast (Original54.counts n) m ↔ Sat54.Exact n m
+'Original54.same_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Original54.equivalent : Original54.question ↔ Sat54.Target
+'Original54.equivalent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.exact4 (m : ℕ) (hm : 1 ≤ m) : Sat54.Exact (12 * m + 4) (15 * m + 6)
+'Sat54.exact4' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.exact8 (m : ℕ) : Sat54.Exact (12 * m + 8) (15 * m + 12)
+'Sat54.exact8' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sat54.main : Sat54.Target
+'Sat54.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+Original54.solution : Original54.question
+'Original54.solution' depends on axioms: [propext, Classical.choice, Quot.sound]

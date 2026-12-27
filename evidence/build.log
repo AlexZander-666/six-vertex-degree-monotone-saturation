@@ -1,0 +1,74 @@
+Lean (version 4.33.1, aarch64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+BUILD Sat54.Definitions
+BUILD Sat54.Update
+BUILD Sat54.Lifting
+BUILD Sat54.Local
+BUILD Sat54.Prefix
+BUILD Sat54.Low
+BUILD Sat54.Trap
+BUILD Sat54.Cubic
+BUILD Sat54.Four
+BUILD Sat54.Triangle
+BUILD Sat54.Ports
+BUILD Sat54.Leaf
+BUILD Sat54.Tally
+BUILD Sat54.Classes
+BUILD Sat54.Zone
+BUILD Sat54.Triples
+BUILD Sat54.Exposure
+BUILD Sat54.Incidence
+BUILD Sat54.Arithmetic
+BUILD Sat54.Census
+BUILD Sat54.Rest
+BUILD Sat54.Pocket
+BUILD Sat54.PortEnd
+BUILD Sat54.PeakEnd
+BUILD Sat54.Last
+BUILD Sat54.Small
+BUILD Sat54.Matching
+BUILD Sat54.FiveHigh
+BUILD Sat54.Lower
+BUILD Sat54.Finite
+BUILD Sat54.Sum
+BUILD Sat54.Bricks
+BUILD Sat54.Upper
+BUILD Sat54.Original
+BUILD Sat54.Equivalence
+BUILD Sat54
+REPLAY OK Sat54.Definitions
+REPLAY OK Sat54.Update
+REPLAY OK Sat54.Lifting
+REPLAY OK Sat54.Local
+REPLAY OK Sat54.Prefix
+REPLAY OK Sat54.Low
+REPLAY OK Sat54.Trap
+REPLAY OK Sat54.Cubic
+REPLAY OK Sat54.Four
+REPLAY OK Sat54.Triangle
+REPLAY OK Sat54.Ports
+REPLAY OK Sat54.Leaf
+REPLAY OK Sat54.Tally
+REPLAY OK Sat54.Classes
+REPLAY OK Sat54.Zone
+REPLAY OK Sat54.Triples
+REPLAY OK Sat54.Exposure
+REPLAY OK Sat54.Incidence
+REPLAY OK Sat54.Arithmetic
+REPLAY OK Sat54.Census
+REPLAY OK Sat54.Rest
+REPLAY OK Sat54.Pocket
+REPLAY OK Sat54.PortEnd
+REPLAY OK Sat54.PeakEnd
+REPLAY OK Sat54.Last
+REPLAY OK Sat54.Small
+REPLAY OK Sat54.Matching
+REPLAY OK Sat54.FiveHigh
+REPLAY OK Sat54.Lower
+REPLAY OK Sat54.Finite
+REPLAY OK Sat54.Sum
+REPLAY OK Sat54.Bricks
+REPLAY OK Sat54.Upper
+REPLAY OK Sat54.Original
+REPLAY OK Sat54.Equivalence
+REPLAY OK Sat54
+Verified declaration reports: 436
